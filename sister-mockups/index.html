@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>姉妹作モックアップ判定ページ｜王子様版（2027-01-01）</title>
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:"Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;background:#eaf7fd;color:#17324a}
+header{background:linear-gradient(#a7e6f8,#79d1ed);padding:18px 16px 8px;text-align:center}
+h1{font-size:clamp(20px,3.4vw,34px);margin:4px 0} .sub{font-size:14px;opacity:.85}
+.scene{position:relative;height:170px;overflow:hidden;border-radius:18px;margin:12px auto;max-width:980px;background:linear-gradient(90deg,#8bd9f6,#a8e6b0 35%,#ffe9a8 70%,#8bd9f6)}
+.scene .lbl{position:absolute;top:8px;font-size:13px;background:#ffffffaa;padding:2px 10px;border-radius:99px}
+.walker{position:absolute;bottom:6px;width:110px;animation:walk 9s linear infinite}
+@keyframes walk{0%{left:-8%;transform:scaleX(1)}48%{left:86%;transform:scaleX(1)}50%{left:86%;transform:scaleX(-1)}98%{left:-8%;transform:scaleX(-1)}100%{left:-8%;transform:scaleX(1)}}
+main{max-width:1060px;margin:0 auto;padding:10px 14px 60px}
+.compare{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin:14px 0}
+.compare figure{margin:0;text-align:center;background:#fff;border-radius:18px;padding:12px;box-shadow:0 3px 10px #0001}
+.compare img{width:min(300px,40vw);height:auto;border-radius:12px}
+.note{background:#fff;border-radius:14px;padding:12px 16px;font-size:14px;line-height:1.7;box-shadow:0 3px 10px #0001}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:18px;margin-top:18px}
+.card{background:#fff;border-radius:20px;padding:16px;box-shadow:0 4px 14px #0002;display:flex;flex-direction:column}
+.card h2{font-size:19px;margin:2px 0 2px}.tag{font-size:12px;color:#2c92c5;font-weight:bold}
+.q{font-size:24px;font-weight:bold;text-align:center;background:#fff8df;border-radius:14px;padding:12px 6px;margin:10px 0;min-height:64px;display:flex;align-items:center;justify-content:center}
+.choices{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.ch{border:3px solid #d7ecf7;background:#f4fbff;border-radius:14px;min-height:64px;font-size:34px;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:4px}
+.ch:hover{border-color:#79d1ed}.ch.wrong{opacity:.35;border-color:#e88;background:#fdd;pointer-events:none}
+.ch.right{border-color:#37b24d;background:#d3f9d8;animation:pop .5s}
+@keyframes pop{50%{transform:scale(1.15)}}
+.ch svg{width:52px;height:52px}
+.status{font-size:14px;min-height:24px;text-align:center;margin-top:8px}
+.clicks{font-size:12px;color:#888;text-align:center}
+.btn{align-self:center;margin-top:6px;background:#2f6fd0;color:#fff;border:0;border-radius:99px;padding:8px 22px;font-size:15px;cursor:pointer}
+.why{font-size:13px;line-height:1.65;background:#f4fbff;border-radius:12px;padding:10px 12px;margin-top:10px}
+.why b{color:#2c92c5}
+.prince-mini{width:44px;vertical-align:middle}
+.done{font-size:15px}
+</style></head><body>
+<header>
+<h1>👑 姉妹作モックアップ判定ページ</h1>
+<div class="sub">主人公＝王子様／他は算数パズル踏襲 ― 2027-01-01 第1弾（全9トピック、実際にタップして遊べます）</div>
+<div class="scene"><span class="lbl">トップ踏襲イメージ：王子様が場所を進む → 自動で問題開始</span>
+<img class="walker" src="prince.svg" alt="王子様"></div>
+</header>
+<main>
+<section>
+<h2 style="text-align:center">主人公デザイン比較（左＝確定お姫様／右＝王子様案）</h2>
+<div class="compare">
+<figure><img src="princess_ref.png" alt="確定お姫様"><figcaption>確定：お姫様（Astra様式版1）</figcaption></figure>
+<figure><img src="prince.svg" alt="王子様案"><figcaption>王子様案：同じ様式（輪郭線なし平たい色面・大きな頭・点の目・冠）で、短い髪＋青い服＋赤いマント＋ズボンに変更</figcaption></figure>
+</div>
+<div class="note"><b>共通仕様（全モックアップ）</b>：問題は<b>文字</b>で提示／選択肢は<b>画像</b>を<b>12個</b>／クリックは<b>3回まで</b>（当てずっぽう対策。当たれば即お祝い、外れは薄くなり、3回外れたら正解を見せて「もういちど」）。娘さんが問題を読まないと選べない並びにしてあります。各カード下に「解きたくなる理由」「学習効果」を付けました。気に入った／違うと思ったトピックを教えてください。</div>
+</section>
+<div class="grid" id="grid"></div>
+</main>
+<script>
+const E=s=>s; // emoji tile
+function dots(n,color){let c='';const pos=[[30,18],[52,18],[18,38],[41,38],[63,38],[30,58],[52,58],[18,18],[63,18],[41,18],[30,38],[52,38]];for(let i=0;i<n;i++){const[x,y]=pos[i%pos.length];c+=`<circle cx="${x}" cy="${y}" r="8" fill="${color||'#f5445d'}"/>`}return `<svg viewBox="0 0 82 76">${c}</svg>`}
+function apples(n){let c='';const pos=[[28,22],[54,22],[16,44],[41,44],[66,44],[28,64],[54,64],[16,22],[66,22],[41,22],[28,44],[54,44]];for(let i=0;i<n;i++){const[x,y]=pos[i%pos.length];c+=`<text x="${x}" y="${y}" font-size="20" text-anchor="middle">🍎</text>`}return `<svg viewBox="0 0 82 76">${c}</svg>`}
+function clock(h){const a=(h%12)*30*Math.PI/180;const x=41+22*Math.sin(a),y=38-22*Math.cos(a);return `<svg viewBox="0 0 82 76"><circle cx="41" cy="38" r="30" fill="#fff" stroke="#17324a" stroke-width="3"/><line x1="41" y1="38" x2="${x}" y2="${y}" stroke="#17324a" stroke-width="4" stroke-linecap="round"/><line x1="41" y1="38" x2="41" y2="18" stroke="#f5445d" stroke-width="3" stroke-linecap="round"/></svg>`}
+function shape(kind,color){const s={maru:`<circle cx="41" cy="38" r="26" fill="${color}"/>`,sankaku:`<path d="M41 10 L70 64 L12 64Z" fill="${color}"/>`,shikaku:`<rect x="15" y="12" width="52" height="52" fill="${color}"/>`,hoshi:`<path d="M41 8 L50 30 L73 30 L55 44 L61 67 L41 53 L21 67 L27 44 L9 30 L32 30Z" fill="${color}"/>`};return `<svg viewBox="0 0 82 76">${s[kind]}</svg>`}
+function kana(ch){return `<span style="font-size:44px;font-weight:bold;color:#17324a">${ch}</span>`}
+function numCard(n){return `<span style="font-size:40px;font-weight:bold;color:#2f6fd0">${n}</span>`}
+const TOPICS=[
+{id:'A1',tag:'A1 算数ドリル',title:'たし算（答えは りんごの数）',qs:[
+ {q:'3 ＋ 4 ＝ ？',choices:[5,2,7,6,3,8,4,9,1,10,12,11],make:apples,ans:7},
+ {q:'5 ＋ 2 ＝ ？',choices:[6,7,4,8,3,5,9,2,10,1,11,12],make:apples,ans:7},
+ {q:'6 ＋ 5 ＝ ？',choices:[10,9,12,11,8,7,13,6,5,14,4,15],make:apples,ans:11}],
+ why:['絵の数を数えて選ぶので、指を使わず頭の中で数を合成する練習になる','ドリル型の反復で計算が速くなる。公文式と同じ狙い']},
+{id:'A2',tag:'A2 国語ドリル',title:'ひらがな（最初の文字）',qs:[
+ {q:'「うし」の さいしょの もじは？',choices:['あ','う','し','さ','す','い','え','お','か','く','ぬ','ね'],make:kana,ans:'う'},
+ {q:'「りんご」の さいしょの もじは？',choices:['ご','ら','り','れ','ろ','ん','あ','い','る','れ','や','ゆ'],make:kana,ans:'り'},
+ {q:'「ぞう」の さいしょの もじは？',choices:['そ','ぞ','う','さ','ざ','と','ど','お','こ','ご','の','ほ'],make:kana,ans:'ぞ'}],
+ why:['言葉と文字を結ぶ最初の読みの土台。似た字（そ／ぞ等）が混ざるので当てずっぽうが利かない','ひらがなを「ゆっくり読める」段階から、単語単位で読む力へ進める']},
+{id:'A3',tag:'A3 英語ドリル',title:'英単語（絵で答える）',qs:[
+ {q:'apple は どれ？',choices:['🍌','🍇','🍎','🍊','🍓','🍑','🍐','🍉','🍋','🥝','🍒','🍍'],make:E,ans:'🍎'},
+ {q:'dog は どれ？',choices:['🐱','🐰','🐶','🐷','🐮','🐴','🐸','🐵','🦁','🐘','🐔','🐻'],make:E,ans:'🐶'},
+ {q:'bird は どれ？',choices:['🐶','🐱','🐟','🦋','🐦','🐝','🐢','🐙','🦀','🐳','🐞','🦢'],make:E,ans:'🐦'}],
+ why:['身近な物の英語を絵で選ぶだけなので、英語への抵抗感なく始められる','単語と意味が直接つながる（日本語を介さない）覚え方になる']},
+{id:'B1',tag:'B1 形と色',title:'形と色の組み合わせ',qs:[
+ {q:'あかい まる は どれ？',choices:[['maru','#2f6fd0'],['sankaku','#f5445d'],['maru','#f5445d'],['shikaku','#f5445d'],['maru','#37b24d'],['hoshi','#f5445d'],['sankaku','#2f6fd0'],['shikaku','#ffca39'],['maru','#ffca39'],['hoshi','#37b24d'],['sankaku','#37b24d'],['shikaku','#2f6fd0']],make:v=>shape(v[0],v[1]),ans:['maru','#f5445d']},
+ {q:'あおい しかく は どれ？',choices:[['shikaku','#f5445d'],['maru','#2f6fd0'],['shikaku','#2f6fd0'],['sankaku','#2f6fd0'],['shikaku','#37b24d'],['hoshi','#2f6fd0'],['maru','#37b24d'],['sankaku','#ffca39'],['hoshi','#ffca39'],['maru','#f5445d'],['sankaku','#37b24d'],['shikaku','#ffca39']],make:v=>shape(v[0],v[1]),ans:['shikaku','#2f6fd0']}],
+ why:['「色＋形」の2つの条件を同時に読む必要があり、文章を最後まで読む習慣がつく','形の名前と色の名前を遊びの中で覚える']},
+{id:'B2',tag:'B2 生活・時計',title:'何時かな？（時計）',qs:[
+ {q:'3じ は どれ？',choices:[1,5,3,7,2,9,4,11,6,8,10,12],make:clock,ans:3},
+ {q:'7じ は どれ？',choices:[7,2,5,12,9,4,1,8,3,11,6,10],make:clock,ans:7}],
+ why:['時計は生活の中で毎日使うので、正解すると生活場面でも時計を見るようになる','「何時になったら○○」という生活リズムの理解につながる']},
+{id:'B3',tag:'B3 数くらべ',title:'いちばん多いのは？',qs:[
+ {q:'りんごが いちばん おおいのは どれ？',choices:[3,5,2,8,4,6,1,7,9,10,12,11],make:apples,ans:12},
+ {q:'ほしが いちばん すくないのは どれ？',choices:[6,3,9,1,5,8,2,7,4,10,11,12],make:v=>dots(v,'#f5a623'),ans:1}],
+ why:['数を数え比べる「量の感覚」が、たし算より先に育つ土台になる','多い／少ないの言葉と量が結びつく']},
+{id:'C1',tag:'C1 分類・理科の入り口',title:'なかまは どれ？',qs:[
+ {q:'どうぶつ は どれ？',choices:['🚗','🍞','🐶','✈️','🚢','🍎','⚽','🚲','🎹','🚀','🍓','🧢'],make:E,ans:'🐶'},
+ {q:'たべもの は どれ？',choices:['🚗','✈️','🍙','🐱','🚲','⚽','🎸','🧢','🚀','🐢','📚','⌚'],make:E,ans:'🍙'},
+ {q:'のりもの は どれ？',choices:['🍎','🐶','⚽','🚗','🍞','🎹','🧢','📚','🐱','🍓','⌚','🎸'],make:E,ans:'🚗'}],
+ why:['仲間分けは理科・算数（集合）の入り口。絵を見て分類する力は言葉の理解にも直結','身の回りの物を「何の仲間か」で見る目が育つ']},
+{id:'C2',tag:'C2 数の順番',title:'数の つぎは？',qs:[
+ {q:'4 の つぎの かずは？',choices:[3,6,5,2,7,4,8,9,1,10,11,12],make:numCard,ans:5},
+ {q:'9 の つぎの かずは？',choices:[8,11,7,10,6,12,5,9,4,13,3,14],make:numCard,ans:10}],
+ why:['数の順序が体に入ると、たし算・ひき算の見通しが立つ','10を越える順番（9の次は10）など、つまずきやすい所だけを繰り返せる']},
+{id:'D1',tag:'D1 カタカナ導入（挑戦枠）',title:'カタカナの最初の文字',qs:[
+ {q:'「パンダ」の『パ』は どれ？',choices:['バ','ハ','パ','ヒ','ビ','ピ','フ','ブ','プ','ヘ','ベ','ペ'],make:kana,ans:'パ'},
+ {q:'「コアラ」の『コ』は どれ？',choices:['ゴ','コ','ユ','ヨ','ロ','口','エ','オ','ア','カ','ガ','サ'],make:kana,ans:'コ'}],
+ why:['カタカナは未習得なので「お勉強」ではなく、動物の名前で出会う導入として置いた挑戦枠','濁点・半濁点の違いに気づく観察力がつく。難しければこのトピックごと外せます']},
+];
+const grid=document.getElementById('grid');
+TOPICS.forEach(t=>{
+ const card=document.createElement('section');card.className='card';
+ card.innerHTML=`<div class="tag">${t.tag}</div><h2><img class="prince-mini" src="prince.svg"> ${t.title}</h2>
+ <div class="q"></div><div class="choices"></div>
+ <div class="status"></div><div class="clicks"></div>
+ <button class="btn">つぎの もんだい →</button>
+ <div class="why"><b>解きたくなる：</b>${t.why[0]}<br><b>学習効果：</b>${t.why[1]}</div>`;
+ grid.appendChild(card);
+ let qi=0,left=3,done=false;
+ const qEl=card.querySelector('.q'),cEl=card.querySelector('.choices'),sEl=card.querySelector('.status'),kEl=card.querySelector('.clicks');
+ function render(){
+   const cur=t.qs[qi%t.qs.length];left=3;done=false;
+   qEl.textContent=cur.q;sEl.textContent='';kEl.textContent='えらべるのは 3かいまで';
+   cEl.innerHTML='';
+   cur.choices.forEach(v=>{
+     const d=document.createElement('div');d.className='ch';d.innerHTML=cur.make(v);
+     d.onclick=()=>{ if(done||d.classList.contains('wrong'))return;
+       const ok=JSON.stringify(v)===JSON.stringify(cur.ans);
+       if(ok){done=true;d.classList.add('right');sEl.innerHTML='🎉 <span class="done">せいかい！ よく読めたね</span>';kEl.textContent='';}
+       else{left--;d.classList.add('wrong');
+         if(left<=0){done=true;sEl.textContent='こたえは光っているものだよ。「つぎの もんだい」でもう一度！';[...cEl.children].forEach((c,i)=>{if(JSON.stringify(cur.choices[i])===JSON.stringify(cur.ans))c.style.borderColor='#37b24d';});kEl.textContent='';}
+         else{sEl.textContent=`ちがうみたい。あと ${left}かい えらべるよ`;kEl.textContent='もんだいを もういちど 読んでみよう';}}
+     };
+     cEl.appendChild(d);
+   });
+ }
+ card.querySelector('.btn').onclick=()=>{qi++;render()};
+ render();
+});
+</script></body></html>
