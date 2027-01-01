@@ -52,7 +52,7 @@ h2.sec{margin:34px 0 4px;font-size:24px} p.sec{margin:0 0 6px;font-size:14px;lin
 ・たし算：<b>形式A〜D＋形式G（文章題＋10の合成）を採用</b>。E（絵の数で答える）・F（テンフレーム）は不採用のため外しました。<br>
 ・描写スタイル：英単語・ひらがな単語とも <b>Style 1｜フラット色面</b> を採用。他の様式は外しました。<br>
 ・単語問題の問題文：<b>(1) 単語のみ／(2) 意味を問う文（うしはどれ？・Which one is a bird?）／(3) 短い文（うしは？）</b> の3形式から<b>ランダム</b>に出します。文字を分解して大きく出す案（う・し）は不採用のため外しました。<br>
-・英語の (3) は例示が日本語のみだったため、「A cow?」という短い形で仮置きしています。違えば直します。<br>
+・英語の (3) は「A cow?」の短い形で確定しました（2027-01-01 本人確認済み）。<br>
 ・共通：選択肢12個、クリック3回まで。</div>
 
 <h2 class="sec">1. たし算 ― 採用形式A〜D＋G＋本番想定ミックス</h2>
@@ -202,6 +202,6 @@ function makeRandomCard(gridId,def){
  card.querySelector('.btn').onclick=render;render();
 }
 makeRandomCard('grid-add',{tag:'本番想定ミックス｜採用',title:'たし算ミックス（形式A〜D＋Gがランダム）',gen:genAdd,formName:f=>`形式${f}`,why:'本番の流れを想定し、形式A〜D＋Gと問題が毎回ランダムに出る形にした確認用カード。'});
-makeRandomCard('grid-en',{tag:'採用仕様｜フラット色面',title:'English words（問題文ランダム）',en:true,gen:()=>genVocab('en'),formName:f=>`( ${f} )`,why:'問題文は (1) 単語のみ／(2) Which one is a 〜?／(3) A 〜? のランダム。絵はフラット色面で統一。英語の (3) は仮置きです。'});
+makeRandomCard('grid-en',{tag:'採用仕様｜フラット色面',title:'English words（問題文ランダム）',en:true,gen:()=>genVocab('en'),formName:f=>`( ${f} )`,why:'問題文は (1) 単語のみ／(2) Which one is a 〜?／(3) A 〜? のランダム。絵はフラット色面で統一。英語の (3) は「A 〜?」で確定。'});
 makeRandomCard('grid-ja',{tag:'採用仕様｜フラット色面',title:'ひらがな単語（問題文ランダム）',gen:()=>genVocab('ja'),formName:f=>`( ${f} )`,why:'問題文は (1) 単語のみ／(2) 〜は どれ？／(3) 〜は？ のランダム。絵はフラット色面で統一。文字の分解表示は入れていません。'});
 </script></body></html>
