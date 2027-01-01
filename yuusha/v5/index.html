@@ -171,10 +171,9 @@ svg{display:block;overflow:visible;width:100%;height:auto;pointer-events:none;st
 @keyframes conjure{0%{transform:scale(.06);opacity:0}70%{transform:scale(1.07);opacity:1}}
 @keyframes descend{0%{transform:translate(32px,-64px)}75%{transform:translateY(-10px)}}
 @keyframes reveal{from{transform:scale(.72);opacity:0}80%{transform:scale(1.04);opacity:1}}
-/* The battle clock poses these groups inside the untouched idle drawings. */
+/* Keep arrival and defeat on .actor. The hit joints have their own pivots. */
 .fxPart{opacity:0}
-.hit .bat .actor{transform-origin:60px 54px}
-.hit .dragon .actor{transform-origin:79px 110px}
+.hit :is(.bat,.dragon) .breath,.hit :is(.batWing,.fin,.snout,.tail){animation-play-state:paused}
 .defeat :is(.goblin,.ghost,.bat,.dragon) .actor{transform-origin:60px 60px}
 .defeat .breath,.defeat .breath g{animation-play-state:paused}
 .defeat .contact{animation:loseShadow var(--defeat) forwards}
@@ -913,9 +912,12 @@ function bat(){
  const purple='#A375D6';
  const wing=p('#8556C4','M43 48Q29 26 2 34Q9 44 6 65Q18 58 24 73Q33 64 42 78Z');
  const ears=p(purple,'M37 50Q26 33 30 13Q45 16 51 39Z')+p('#FA94AD','M39 43Q34 32 34 23Q43 28 46 42Z');
- return both(anim('batWing',40,53,joint('tuckWings',40,53,wing)))+both(ears)+
+ const spiral=line('#251925',2.1,'M0 0C-1-2 3-3 3 0C3 4-3 5-4 1C-6-5 3-8 6-2Q8 2 4 6');
+ return joint('batFlip',60,54,both(anim('batWing',40,53,joint('tuckWings',40,53,wing)))+both(ears)+
   p(purple,'M60 32C24 32 24 80 47 84L49 92L56 86H64L71 92L73 84C96 80 96 32 60 32Z')+
-  face(59,56,10.5,.48)+p(cream,'M52 67L56 68L54 73Z M62 68L66 67L64 73Z');
+  cheeks(59,63.2,16.74,.48)+joint('batEyes',59,56,eyes(59,56,10.5,.48))+
+  joint('dizzyEyes',59,56,at(48.5,56,spiral)+at(69.5,56,spiral),true)+
+  smile(59,66.56,.48)+p(cream,'M52 67L56 68L54 73Z M62 68L66 67L64 73Z'));
 }
 function mushroom(){
  const body='#FFE5A5',boot='#984929';
@@ -957,16 +959,19 @@ function dragon(){
  const orange='#FF8839',wing='#EA5050',belly='#FFE291';
  const tail=p(orange,'M69 86Q98 98 107 71Q115 60 113 80Q109 108 70 103Z');
  const fin=p(wing,'M64 70C72 39 98 32 115 37Q104 46 110 65Q97 57 88 75Q81 66 74 81Z');
+ // Start each puff in the snout's own coordinates so it follows the nostril.
+ const cloud=e(cream,-5,0,5)+e(cream,0,-2,6)+e(cream,5,1,5)+e(cream,13,4,2.6)+e(cream,18,6,1.5);
+ const steam=(part,x)=>joint(part,x,56,at(x,56,cloud),true);
  const head=p(belly,'M36 32Q16 32 15 10Q26 20 41 18Z M57 22Q75 18 79 5Q83 25 66 34Z')+
   p(orange,'M19 49C14 30 30 17 48 17C68 17 79 30 75 54Q74 65 65 70H26Z')+
   eyes(41,41,13,.48)+cheeks(41,48,21,.47)+
   p(belly,'M9 60Q9 50 23 50H47Q61 50 62 60Q63 74 36 74Q9 74 9 60Z')+
-  e(cocoa,22,56,2)+e(cocoa,39,56,2)+smile(31,63,.56);
- return anim('tail',74,94,joint('tail',74,94,tail))+anim('fin',72,65,joint('dragonWing',72,65,fin))+
+  e(cocoa,22,56,2)+e(cocoa,39,56,2)+smile(31,63,.56)+steam('leftPuff',22)+steam('rightPuff',39);
+ return joint('dragonRear',87,110,anim('tail',74,94,joint('tail',74,94,tail))+anim('fin',72,65,joint('dragonWing',72,65,fin))+
   p(orange,'M39 53C14 102 40 105 56 105C104 105 86 65 61 50Z')+
   p(belly,'M39 65Q21 100 56 103Q73 83 55 65Z')+
   p(orange,'M34 93Q17 95 19 106Q19 110 25 110H46L49 102Z M68 93Q53 97 54 107Q54 110 60 110H87Q92 96 78 91Z')+
-  p(wing,'M70 74Q59 89 49 81Q47 76 58 68Z')+anim('snout',61,62,joint('snort',61,62,head));
+  p(wing,'M70 74Q59 89 49 81Q47 76 58 68Z')+anim('snout',61,62,joint('snort',61,62,head)));
 }
 function king(){
  const violet='#824FC3',cloak='#493383',skin='#D6ACFF';
@@ -1430,8 +1435,11 @@ const hitPoses={
  leftArm:[[21,-6,-23,91],[45,-7,-17,35],[73,-12,-8,105]],
  looseBone:[[15,24,-19,60],[36,32,-54,160],[56,39,-32,246],[76,33,9,330],[88,17,-3,377],[100,0,0,360]],
 
- bat:[[8,4,3,-16],[28,15,1,190],[48,10,-7,168],[70,14,4,195],[92,5,0,375],[100,0,0,360]],
- tuckWings:[[18,0,0,-39,.6,1],[37,0,0,19,1.08,1.04],[55,0,0,-29,.62,1],[73,0,0,24,1.15,1],[91,0,0,-20,.6,1]],
+ // Reach the inverted pose while the sword arc is still on screen.
+ batFlip:[[5,6,0,52],[13,12,7,188],[31,10,14,171],[50,13,10,189],[66,10,14,177],[84,5,1,371],[100,0,0,360]],
+ batEyes:[fade(3,0),fade(78,0),fade(84,1)],
+ dizzyEyes:[fade(4,1),fade(78,1),fade(84,0)],
+ tuckWings:[[7,0,0,-39,.6,1],[21,0,0,19,1.08,1.04],[43,0,0,-29,.62,1],[64,0,0,24,1.1,1],[80,0,0,-20,.6,1]],
 
  stem:[[11,3,-6,14,1.07,.7],[30,2,-4,-9],[52,5,-5,12,1,.86],[73,0,-5,-12],[88,0,-2,4,1,.92]],
  cap:[[11,8,13,31,1.06,.83],[29,1,-5,-32],[49,12,1,30,1.05,.96],[69,-2,-3,-25],[83,6,3,17],[94,0,0,-5]],
@@ -1446,9 +1454,11 @@ const hitPoses={
  hat:[[9,4,-6,9],[19,-3,22,-23],[38,5,23,15],[58,-4,22,-18],[77,-2,21,-14],[90,2,-4,8]],
  starFlicker:[[13,2,-4,65,1.45],[32,0,4,145,.56],[53,1,-5,213,1.45],[72,0,4,325,.56],[100,0,0,360]],
 
- dragon:[[10,1,0,-6,1,.9],[26,0,0,32,.95,.92],[45,0,0,27,.95,.94],[62,0,0,32,.95,.92],[76,1,0,23],[89,0,0,-4,1.06,.89]],
- snort:[[20,0,0,10],[39,0,0,4],[61,0,0,11],[80,0,0,6]],
- dragonWing:[[23,0,0,-26,1.24,1.18],[45,0,0,-5],[69,0,0,-23,1.2,1.1]],
+ dragonRear:[[4,2,0,12,1,.95],[12,0,0,36,.94,.92],[33,0,0,29,.96,.94],[52,0,0,36,.94,.92],[65,0,0,31,.96,.94],[83,0,0,-4,1.06,.89]],
+ snort:[[12,0,0,9],[32,0,0,4],[52,0,0,10],[68,0,0,6]],
+ leftPuff:[[1,0,0,-40,.08,.08,0],[10,-9,2,-44,.42],[29,-31,6,-40,1.2],[54,-48,12,-40,1.4,1.4,0]],
+ rightPuff:[[10,0,0,-45,.08,.08,0],[21,-9,-2,-25,.42],[43,-32,-6,-18,1],[66,-42,-9,-20,1.15,1.15,0]],
+ dragonWing:[[12,0,0,-46,1.09,1.15],[31,0,0,18,.93,.78],[51,0,0,-46,1.09,1.15],[71,0,0,13,.96,.87]],
  tail:[[24,0,0,-41],[55,0,0,-22],[74,0,0,-39]],
 
  king:[[13,5,0,0,.98,.8],[30,4,0,0,1,.97],[51,4,0,0,1,.91],[76,4,0,0,1,.96]],
@@ -1582,16 +1592,6 @@ function strike(text,n,complete){
     {transform:`translate(${dx}px,${-36+i*10}px)`,opacity:1,offset:.61},
     {transform:`translate(${dx+side*6}px,${-41+i*10}px) scale(.35)`,opacity:0}
    ],770,impactMs+(side<0?50:175)+i*38);
-  }
- }else if($('encMonster').querySelector('.dragon')){
-  // Let the smoke float clear of the raised snout as the dragon lands.
-  const fx=effects();
-  for(let i=0;i<3;i++){
-   fx(at(0,0,puff,.23-i*.035),51,31+i*2,[
-    {opacity:0,transform:'scale(.15)'},{opacity:1,offset:.16},
-    {transform:`translate(-30px,${-9+i*3}px) scale(1)`,opacity:1,offset:.56},
-    {transform:`translate(-59px,${-21+i*5}px) scale(1.3)`,opacity:0}
-   ],670,impactMs+185+i*104);
   }
  }
  playMotion(complete,hitPoses,hitMs,impactMs);
