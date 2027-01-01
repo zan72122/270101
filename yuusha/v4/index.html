@@ -1022,17 +1022,18 @@ const ADDCONF=[null,
 function numChoices(ans,near,max){const s=new Set([ans]);let tries=0;while(s.size<12&&tries<300){tries++;const v=near?ans+(Math.floor(Math.random()*7)-3):1+Math.floor(Math.random()*Math.max(12,max));if(v>=1&&v<=Math.max(20,max))s.add(v)}let f=1;while(s.size<12){if(!s.has(f))s.add(f);f++}return shuffle([...s])}
 function genAdd(lv,forceForm){const cf=ADDCONF[lv];const form=forceForm||cf.forms[Math.floor(Math.random()*cf.forms.length)];
  const max=cf.max;let a,b,sum;
+ const num=(q,ans,speak=q)=>({topic:'add',form,q,kind:'num',choices:numChoices(ans,cf.near,max),ans,speak,speakLang:'ja-JP'});
  if(form==='G'){const kinds=lv>=9?['word','ten','left','two']:lv>=6?['word','ten','left']:lv>=5?['word','ten']:['word','ten'];const k=kinds[Math.floor(Math.random()*kinds.length)];
-  if(k==='ten'){const x=2+Math.floor(Math.random()*7);return{topic:'add',form,q:`10 は ${x} と □`,kind:'num',choices:numChoices(10-x,cf.near,max),ans:10-x}}
-  if(k==='left'){const t=5+Math.floor(Math.random()*5),e=1+Math.floor(Math.random()*3);return{topic:'add',form,q:`あめ ${t}こ。${e}こ たべた。のこりは？`,kind:'num',choices:numChoices(t-e,cf.near,max),ans:t-e}}
-  if(k==='two'){const t=5+Math.floor(Math.random()*4),g=2+Math.floor(Math.random()*3),e=1+Math.floor(Math.random()*2);return{topic:'add',form,q:`あめ ${t}こ。${g}こ もらって、${e}こ たべた。いくつ？`,kind:'num',choices:numChoices(t+g-e,cf.near,max),ans:t+g-e}}
-  const pairs=[['りんご','みかん'],['あめ','チョコ'],['えんぴつ','ノート'],['ほし','つき']];const pr=pairs[Math.floor(Math.random()*pairs.length)];a=1+Math.floor(Math.random()*(max-2));b=1+Math.floor(Math.random()*(max-a));return{topic:'add',form,q:`${pr[0]} ${a}こ と ${pr[1]} ${b}こ。あわせて いくつ？`,kind:'num',choices:numChoices(a+b,cf.near,max),ans:a+b}}
+  if(k==='ten'){const x=2+Math.floor(Math.random()*7);return num(`10 は ${x} と □`,10-x)}
+  if(k==='left'){const t=5+Math.floor(Math.random()*5),e=1+Math.floor(Math.random()*3);return num(`あめ ${t}こ。${e}こ たべた。のこりは？`,t-e)}
+  if(k==='two'){const t=5+Math.floor(Math.random()*4),g=2+Math.floor(Math.random()*3),e=1+Math.floor(Math.random()*2);return num(`あめ ${t}こ。${g}こ もらって、${e}こ たべた。いくつ？`,t+g-e)}
+  const pairs=[['りんご','みかん'],['あめ','チョコ'],['えんぴつ','ノート'],['ほし','つき']];const pr=pairs[Math.floor(Math.random()*pairs.length)];a=1+Math.floor(Math.random()*(max-2));b=1+Math.floor(Math.random()*(max-a));return num(`${pr[0]} ${a}こ と ${pr[1]} ${b}こ。あわせて いくつ？`,a+b)}
  do{a=1+Math.floor(Math.random()*(max-1));b=1+Math.floor(Math.random()*(max-1));sum=a+b}while(sum>max||sum<3);
- if(form==='A')return{topic:'add',form,q:`${a} + ${b} = □`,kind:'num',choices:numChoices(sum,cf.near,max),ans:sum};
- if(form==='B')return{topic:'add',form,q:`□ + ${b} = ${sum}`,kind:'num',choices:numChoices(a,cf.near,max),ans:a};
- if(form==='C')return{topic:'add',form,q:`${a} + □ = ${sum}`,kind:'num',choices:numChoices(b,cf.near,max),ans:b};
+ if(form==='A')return num(`${a} + ${b} = □`,sum,`${a} たす ${b} は？`);
+ if(form==='B')return num(`□ + ${b} = ${sum}`,a,`なに たす ${b} は ${sum}？`);
+ if(form==='C')return num(`${a} + □ = ${sum}`,b,`${a} たす なに は ${sum}？`);
  const target=sum;const ex=new Set([`${a} + ${b}`]);let tr=0;while(ex.size<12&&tr<400){tr++;const x=1+Math.floor(Math.random()*(max-1)),y=1+Math.floor(Math.random()*(max-1));if(x+y!==target&&x+y<=max+4)ex.add(`${x} + ${y}`)}
- return{topic:'add',form,q:`? + ? = ${target} になる しきは？`,kind:'expr',choices:shuffle([...ex]),ans:`${a} + ${b}`};}
+ return{topic:'add',form,q:`? + ? = ${target} になる しきは？`,kind:'expr',choices:shuffle([...ex]),ans:`${a} + ${b}`,speak:`あわせて ${target} に なる しきは どれ？`,speakLang:'ja-JP'};}
 function genVocab(lang,lv){const pool=WORDS.slice(0,Math.max(12,lv*5));const w=pool[Math.floor(Math.random()*pool.length)];
  let distract=WORDS.filter(x=>x[0]!==w[0]);
  if(lv>=8){const same=distract.filter(x=>x[4]===w[4]);distract=shuffle([...same,...distract.filter(x=>x[4]!==w[4])])}
@@ -1167,7 +1168,7 @@ $('btnHome').onclick=()=>{
  showScreen('scrTop');countdown();
 };
 let sceneIdx=0,skitCount=0,topTimer=null,skitTimer=null,battleOn=false,preview=false;
-let monIdx=0,monHP=6,princeHP=3,questions=[],qi=0,clicks=0,firstTry=0,fails=0,answered=false,encTimer=null;
+let monIdx=-1,monHP=6,princeHP=3,questions=[],qi=0,clicks=0,firstTry=0,fails=0,answered=false,encTimer=null;
 function showScreen(id){
  $('toast').style.display='none';
  for(const name of ['scrTop','scrEncounter','scrQuestion'])$(name).classList.toggle('on',name===id);
@@ -1218,7 +1219,22 @@ document.addEventListener('visibilitychange',()=>{
  if(document.hidden){clearTimeout(topTimer);persist()}
  else if($('scrTop').classList.contains('on')&&!$('zukanModal').classList.contains('on'))countdown();
 });
-function pickMonster(){const top=Math.min(9,level-1);monIdx=Math.max(0,top-(Math.random()<0.3&&top>0?1:0))}
+function pickMonster(){
+ const weights=MONSTERS.map(({species},i)=>{
+  if(i===monIdx)return 0; // Skip the previous opponent, even after a level change.
+  if(species==='king')return 1;
+  if(level<=3){
+   if(['slime','goblin','ghost','mushroom'].includes(species))return 9;
+   if(species==='golem'||species==='dragon')return 2;
+  }
+  return 5;
+ });
+ let roll=Math.random()*weights.reduce((sum,w)=>sum+w,0);
+ for(const [i,weight] of weights.entries()){
+  if(roll<weight){monIdx=i;return}
+  roll-=weight;
+ }
+}
 function startBattle(){
  if(battleOn||preview||document.querySelector('.modal.on'))return;
  battleOn=true;battleMode=true;clearTimeout(topTimer);clearSkit();
