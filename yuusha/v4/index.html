@@ -663,7 +663,7 @@ function mountPrince(el,mode,expression){
   <g class="figure">${$(pose).innerHTML}</g></g></svg>`;
 }
 
-// Each walk advances 32 steps of 21.5 prince units. Camera and ground share the clock.
+// Each 75 ms walk frame advances 21.5 prince units. Camera and ground share the clock.
 const drawPrince=(()=>{
   const move = (node, value) => node.setAttribute('transform', value);
   const prince = $('princeTop');
@@ -732,16 +732,15 @@ function startTravel(i){
  tintPrince(i);
  mountPrince($('encPrince'),'battle','normal');
  const h=Math.min(innerHeight*(innerWidth<=innerHeight*1.1 ? .41 : .45),innerWidth*.81);
- const distance=h*32*21.5/270, pan=Math.min(h*265/410,innerWidth*.5-h*.55);
+ const stride=h*21.5/270, pan=Math.min(h*265/410,innerWidth*.5-h*.55);
  const layers=[...$('world').querySelectorAll('[data-rate]')];
  const unit=innerHeight*.9/820;
  travel=ms=>{
-  // 900 ms facing front, a turn, four cycles, the turn back and a pause.
-  const time=ms%4400, t=Math.max(0,Math.min(1,(time-1000)/2400));
+  // Loop the eight poses immediately, keeping four cycles per camera pan.
+  const frame=ms/75, t=(frame%32)/32;
   const u=t<.72?t/.72:(1-t)/.28, dx=pan*u*u*(3-2*u);
-  const phase=time<900||time>=3500?0:time<1000||time>=3400?1:2;
-  drawPrince(phase,(6+Math.floor(32*t))%8,dx);
-  const scroll=((Math.floor(ms/4400)+t)*distance-dx)/unit;
+  drawPrince(2,(6+Math.floor(frame))%8,dx);
+  const scroll=(frame*stride-dx)/unit;
   for(const strip of layers){
    const shift=(scroll*Number(strip.dataset.rate)+ms*Number(strip.dataset.wind))%1044;
    strip.setAttribute('transform',`translate(${-shift} 0)`);
