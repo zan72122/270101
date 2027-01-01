@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>姉妹作モックアップ判定ページ v2｜王子様版（2027-01-01）</title>
+<title>姉妹作モックアップ判定ページ v3｜採用仕様版（2027-01-01）</title>
 <style>
 *{box-sizing:border-box} body{margin:0;font-family:"Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;background:#eaf7fd;color:#17324a}
 header{background:linear-gradient(#a7e6f8,#79d1ed);padding:18px 16px 8px;text-align:center}
@@ -39,8 +39,8 @@ h2.sec{margin:34px 0 4px;font-size:24px} p.sec{margin:0 0 6px;font-size:14px;lin
 .prince-mini{width:40px;vertical-align:middle}
 </style></head><body>
 <header>
-<h1>👑 姉妹作モックアップ判定ページ v2</h1>
-<div class="sub">2027-01-01 改訂版 ― トピックは「たし算／英単語／ひらがな単語」の3つに限定し、各トピックの中で問題形式と描写スタイルを複数提示</div>
+<h1>👑 姉妹作モックアップ判定ページ v3（採用仕様版）</h1>
+<div class="sub">2027-01-01 採用仕様版 ― たし算は形式A〜D、絵はフラット色面、単語問題の問題文は (1)(2)(3) のランダム</div>
 <div class="scene"><span class="lbl">トップ踏襲イメージ：王子様が場所を進む → 自動で問題開始</span><img class="walker" src="prince.svg" alt="王子様"></div>
 </header>
 <main>
@@ -48,18 +48,20 @@ h2.sec{margin:34px 0 4px;font-size:24px} p.sec{margin:0 0 6px;font-size:14px;lin
 <figure><img src="princess_ref.png" alt="確定お姫様"><figcaption>確定：お姫様（Astra様式版1）</figcaption></figure>
 <figure><img src="prince.svg" alt="王子様案"><figcaption>王子様案：同じ様式（輪郭線なし平たい色面・大きな頭・点の目・冠）で、短い髪＋青い服＋赤いマント＋ズボン</figcaption></figure>
 </div>
-<div class="note"><b>共通ルール（全カード）</b>：選択肢は12個、クリックは<b>3回まで</b>。外れると薄くなり、3回外すと正解を示します。たし算は今回の要望に沿って「大きな数字」や「式」そのものを選択肢にした案を中心にしました（絵で答える案も1つ残してあります）。英単語は<b>問題文を英語</b>にし、絵の描写スタイルを6種類変えてあります。ひらがな版は「うし→牛の絵」の形で、スタイルと問題の出し方を変えた8案です。例示に挙がっていない形式も入れています。</div>
+<div class="note"><b>採用仕様（2027-01-01 本人判定）</b><br>
+・たし算：<b>形式A〜Dを採用</b>。E（絵の数で答える）・F（テンフレーム）は不採用のため外しました。形式G（文章題＋10の合成）は今回の判定で触れられていなかったため、未判定として外してあります（下で確認できます）。<br>
+・描写スタイル：英単語・ひらがな単語とも <b>Style 1｜フラット色面</b> を採用。他の様式は外しました。<br>
+・単語問題の問題文：<b>(1) 単語のみ／(2) 意味を問う文（うしはどれ？・Which one is a bird?）／(3) 短い文（うしは？）</b> の3形式から<b>ランダム</b>に出します。文字を分解して大きく出す案（う・し）は不採用のため外しました。<br>
+・英語の (3) は例示が日本語のみだったため、「A cow?」という短い形で仮置きしています。違えば直します。<br>
+・共通：選択肢12個、クリック3回まで。</div>
 
-<h2 class="sec">1. たし算 ― 問題形式の探索（7案）</h2>
-<p class="sec">答えの形（大きな数字／虫食い／式／絵の数／テンフレーム）と、問題の形（普通の式／文章題／10の合成）を変えています。</p>
+<h2 class="sec">1. たし算 ― 採用形式A〜D＋本番想定ミックス</h2>
 <div class="grid" id="grid-add"></div>
 
-<h2 class="sec">2. 英単語 ― 問題は英語、絵の描写スタイル探索（6案）</h2>
-<p class="sec">問題文は全て英語です。絵は本家の世界観（輪郭線なし・平たい色面）を土台に、シルエット／切り紙／パステル水彩／ドット絵／ステッカーの6様式を比べられます。</p>
+<h2 class="sec">2. 英単語 ― フラット色面／問題文は (1)(2)(3) ランダム</h2>
 <div class="grid" id="grid-en"></div>
 
-<h2 class="sec">3. ひらがな単語 ― 英単語の日本語版（8案）</h2>
-<p class="sec">問題はひらがなの単語（例：「うし」）、選択肢からその絵を選ぶ形です。描写スタイルに加え、問題の出し方（単語だけ／文にする／文字を分解して大きく）も変えています。</p>
+<h2 class="sec">3. ひらがな単語 ― フラット色面／問題文は (1)(2)(3) ランダム</h2>
 <div class="grid" id="grid-ja"></div>
 </main>
 <script>
@@ -92,11 +94,12 @@ function pic(item,style){
 const EMOJI={apple:'🍎',banana:'🍌',orange:'🍊',grape:'🍇',strawberry:'🍓',cow:'🐮',dog:'🐶',cat:'🐱',pig:'🐷',bird:'🐦',fish:'🐟',car:'🚗',flower:'🌸',star:'⭐'};
 function apples(n){let s='';const pos=[[28,22],[54,22],[16,44],[41,44],[66,44],[28,64],[54,64],[16,22],[66,22],[41,22],[28,44],[54,44]];for(let i=0;i<n;i++){const[x,y]=pos[i%pos.length];s+=`<text x="${x}" y="${y}" font-size="19" text-anchor="middle">🍎</text>`}return `<svg viewBox="0 0 82 76">${s}</svg>`}
 function tenframe(n){let out='';let rest=n;const frames=Math.max(1,Math.ceil(n/10));for(let f=0;f<frames;f++){const cnt=Math.min(10,rest);rest-=cnt;let cells='';for(let i=0;i<10;i++){const x=6+(i%5)*15,y=8+Math.floor(i/5)*22;cells+= i<cnt?`<circle cx="${x+6}" cy="${y+6}" r="6" fill="#f5445d"/>`:`<circle cx="${x+6}" cy="${y+6}" r="6" fill="#eaf4fa"/>`;}out+=`<svg viewBox="0 0 82 56"><rect x="3" y="4" width="76" height="48" rx="6" fill="#fff" stroke="#79d1ed" stroke-width="2"/>${cells}</svg>`;}return out}
-// ---------- card engine ----------
+
+// ---------- card engine (fixed question cards) ----------
 function makeCard(gridId,def){
  const grid=document.getElementById(gridId);const card=document.createElement('section');card.className='card';
  card.innerHTML=`<div class="tag">${def.tag}</div><h3><img class="prince-mini" src="prince.svg"> ${def.title}</h3>
- <div class="q ${def.en?'en':''} ${def.big?'big':''}"></div><div class="choices"></div>
+ <div class="q ${def.en?'en':''}"></div><div class="choices"></div>
  <div class="status"></div><div class="clicks"></div>
  <button class="btn">つぎの もんだい →</button>
  <div class="why"><b>ねらい：</b>${def.why}</div>`;
@@ -106,13 +109,10 @@ function makeCard(gridId,def){
  function render(){
   const cur=def.qs[qi%def.qs.length];left=3;done=false;qEl.textContent=cur.q;sEl.textContent='';kEl.textContent='えらべるのは 3かいまで';cEl.innerHTML='';
   cur.choices.forEach(v=>{
-   const d=document.createElement('div');d.className='ch'+(def.tileCls?' '+def.tileCls:'');
+   const d=document.createElement('div');d.className='ch';
    if(def.kind==='num'){d.classList.add('num');d.textContent=v;}
    else if(def.kind==='expr'){d.classList.add('expr');d.textContent=v;}
-   else if(def.kind==='apples'){d.innerHTML=apples(v);}
-   else if(def.kind==='tenframe'){d.innerHTML=tenframe(v);}
-   else if(def.kind==='pixel'){const cv=document.createElement('canvas');cv.width=cv.height=16;const ctx=cv.getContext('2d');ctx.font='13px serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.drawImage;ctx.fillText(EMOJI[v],8,9);d.appendChild(cv);}
-   else{d.innerHTML=pic(v,def.style||'flat');}
+   else{d.innerHTML=pic(v,'flat');}
    d.onclick=()=>{if(done||d.classList.contains('wrong'))return;
     const ok=JSON.stringify(v)===JSON.stringify(cur.ans);
     if(ok){done=true;d.classList.add('right');sEl.innerHTML='🎉 せいかい！';kEl.textContent='';}
@@ -125,83 +125,74 @@ function makeCard(gridId,def){
 }
 const ALL=['apple','banana','cow','dog','orange','cat','grape','bird','pig','fish','car','flower'];
 const ALL2=['strawberry','cat','banana','fish','apple','dog','star','grape','cow','bird','orange','car'];
-// ---------- 1. addition ----------
 [
-{tag:'形式A｜素直な大きな数字',title:'3 + 4 = □（答えは大きな数字）',kind:'num',qs:[
+{tag:'形式A｜採用',title:'3 + 4 = □（答えは大きな数字）',kind:'num',qs:[
  {q:'3 + 4 = □',choices:[5,2,7,6,3,8,4,9,1,10,11,12],ans:7},
  {q:'2 + 6 = □',choices:[7,4,9,8,6,5,3,10,2,11,1,12],ans:8},
- {q:'5 + 5 = □',choices:[9,8,11,7,10,6,12,5,4,3,2,1],ans:10}],why:'要望の形そのもの。数字をそのまま読んで選ぶので、計算→数字の対応が直接身につく。'},
-{tag:'形式B｜虫食い（左）',title:'□ + 2 = 7（はじめの数を当てる）',kind:'num',qs:[
+ {q:'5 + 5 = □',choices:[9,8,11,7,10,6,12,5,4,3,2,1],ans:10}],why:'素直な大きな数字で答える形。'},
+{tag:'形式B｜採用',title:'□ + 2 = 7（虫食い・左）',kind:'num',qs:[
  {q:'□ + 2 = 7',choices:[4,6,5,3,7,2,8,1,9,10,11,12],ans:5},
  {q:'□ + 4 = 9',choices:[6,3,5,4,7,8,2,9,1,10,11,12],ans:5},
- {q:'□ + 5 = 8',choices:[2,4,3,5,1,6,7,8,9,10,11,12],ans:3}],why:'答えから逆向きに考える形。式の左右が等しいという感覚（等号の意味）の土台になる。'},
-{tag:'形式C｜虫食い（右）',title:'3 + □ = 5（あといくつで なる？）',kind:'num',qs:[
+ {q:'□ + 5 = 8',choices:[2,4,3,5,1,6,7,8,9,10,11,12],ans:3}],why:'答えから逆向きに考える形。'},
+{tag:'形式C｜採用',title:'3 + □ = 5（虫食い・右）',kind:'num',qs:[
  {q:'3 + □ = 5',choices:[3,1,2,4,5,6,7,8,9,10,11,12],ans:2},
  {q:'4 + □ = 9',choices:[4,6,3,5,7,2,8,1,9,10,11,12],ans:5},
- {q:'6 + □ = 10',choices:[5,3,4,2,6,1,7,8,9,10,11,12],ans:4}],why:'「あといくつで目標になるか」は補数の考え方。10の合成への橋渡しになる。'},
-{tag:'形式D｜式を選ぶ',title:'? + ? = 5 になる式はどれ？',kind:'expr',qs:[
+ {q:'6 + □ = 10',choices:[5,3,4,2,6,1,7,8,9,10,11,12],ans:4}],why:'「あといくつで目標になるか」の補数の形。'},
+{tag:'形式D｜採用',title:'? + ? = 5 になる式はどれ？',kind:'expr',qs:[
  {q:'? + ? = 5 になる しきは？',choices:['1 + 1','2 + 2','3 + 2','4 + 2','1 + 3','5 + 2','3 + 3','2 + 1','6 + 1','4 + 4','5 + 3','2 + 4'],ans:'3 + 2'},
- {q:'? + ? = 7 になる しきは？',choices:['3 + 3','4 + 3','5 + 3','2 + 2','6 + 2','4 + 4','1 + 5','3 + 5','2 + 6','7 + 1','4 + 2','5 + 4'],ans:'4 + 3'}],why:'要望の形。答えが同じになる式は1つだけにしてある。式全体を読まないと選べないので、当てずっぽうが利かない。'},
-{tag:'形式E｜絵の数で答える',title:'3 + 4 = □（答えは りんごの数）',kind:'apples',qs:[
- {q:'3 + 4 = □',choices:[5,2,7,6,3,8,4,9,1,10,12,11],ans:7},
- {q:'6 + 5 = □',choices:[10,9,12,11,8,7,13,6,5,14,4,15],ans:11}],why:'第1弾から残した案。数字がまだ曖昧な段階でも、数を数える力で答えられる。'},
-{tag:'形式F｜テンフレームで答える',title:'4 + 3 = □（答えは 10の枠の絵）',kind:'tenframe',qs:[
- {q:'4 + 3 = □',choices:[5,2,7,6,3,8,4,9,1,10,11,12],ans:7},
- {q:'8 + 4 = □',choices:[11,10,13,12,9,8,14,7,6,15,5,16],ans:12}],why:'創造枠。10の枠で量を見る公文・学校式の表現。数が「10のまとまり」で見えるようになる。'},
-{tag:'形式G｜文章題＋10の合成',title:'ことばの問題と、10の合成',kind:'num',qs:[
- {q:'りんご 3こ と みかん 4こ。あわせて いくつ？',choices:[6,5,7,8,4,3,9,2,10,1,11,12],ans:7},
- {q:'10 は 6 と □',choices:[5,3,4,2,6,1,7,8,9,10,11,12],ans:4},
- {q:'あめ 5こ。2こ たべた。のこりは？',choices:[4,2,3,5,1,6,7,8,9,10,11,12],ans:3}],why:'式だけでなく場面から式を作る力と、繰り上がりの土台になる10の合成を混ぜた案。'},
+ {q:'? + ? = 7 になる しきは？',choices:['3 + 3','4 + 3','5 + 3','2 + 2','6 + 2','4 + 4','1 + 5','3 + 5','2 + 6','7 + 1','4 + 2','5 + 4'],ans:'4 + 3'}],why:'答えが目標になる式は1つだけ。式全体を読まないと選べない。'},
 ].forEach(d=>makeCard('grid-add',d));
-// ---------- 2. English ----------
-[
-{tag:'Style 1｜フラット色面（本家様式）',title:'Which one is a cow?',kind:'pic',style:'flat',en:true,qs:[
- {q:'Which one is a cow?',choices:ALL,ans:'cow'},
- {q:'Find the apple.',choices:ALL2,ans:'apple'},
- {q:'Which one is a bird?',choices:ALL,ans:'bird'}],why:'算数パズル本編と同じ絵柄。姉妹作として一番世界観が揃う基準案。'},
-{tag:'Style 2｜シルエット',title:'Which one is a dog?',kind:'pic',style:'mono',en:true,qs:[
- {q:'Which one is a dog?',choices:ALL,ans:'dog'},
- {q:'Find the fish.',choices:ALL2,ans:'fish'},
- {q:'Which one is a car?',choices:ALL,ans:'car'}],why:'色の手がかりを消し、形だけで見分ける様式。形の特徴（耳・ひれ・輪郭）に注意が向く。'},
-{tag:'Style 3｜切り紙',title:'Which one is a cat?',kind:'pic',style:'kirigami',en:true,tileCls:'',qs:[
- {q:'Which one is a cat?',choices:ALL,ans:'cat'},
- {q:'Find the banana.',choices:ALL2,ans:'banana'}],why:'色面に影をずらして重ねた切り紙風。平たい色面の世界観のまま、紙工作のような手触りを足す案。'},
-{tag:'Style 4｜パステル水彩風',title:'Which one is a pig?',kind:'pic',style:'pastel',en:true,tileCls:'pasteltile',qs:[
- {q:'Which one is a pig?',choices:ALL,ans:'pig'},
- {q:'Find the flower.',choices:ALL2,ans:'flower'}],why:'色を淡くした水彩寄りの様式。優しい雰囲気になる代わり、色の見分けは少し難しくなる。'},
-{tag:'Style 5｜ドット絵',title:'Which one is a bird? (pixel)',kind:'pixel',en:true,qs:[
- {q:'Which one is a bird?',choices:ALL,ans:'bird'},
- {q:'Find the cow.',choices:ALL2,ans:'cow'}],why:'絵文字を粗いドットで描く様式。ゲームらしい見た目で、本家の色面とは違う方向の比較用。'},
-{tag:'Style 6｜ステッカー',title:'Which one is an orange?',kind:'pic',style:'flat',en:true,tileCls:'stickertile',qs:[
- {q:'Which one is an orange?',choices:ALL,ans:'orange'},
- {q:'Find the dog.',choices:ALL2,ans:'dog'}],why:'白い縁取り＋影でシール風にした様式。図鑑コレクション（集める楽しみ）と相性が良い。'},
-].forEach(d=>makeCard('grid-en',d));
-// ---------- 3. Hiragana ----------
-[
-{tag:'様式1｜フラット色面（本家様式）',title:'「うし」は どれ？',kind:'pic',style:'flat',qs:[
- {q:'うし',choices:ALL,ans:'cow'},
- {q:'とり',choices:ALL2,ans:'bird'},
- {q:'りんご',choices:ALL,ans:'apple'}],why:'英単語版の日本語版そのもの。ひらがなを読む→意味→絵、の流れが一番素直な基準案。'},
-{tag:'様式2｜ステッカー',title:'「ぶどう」は どれ？',kind:'pic',style:'flat',tileCls:'stickertile',qs:[
- {q:'ぶどう',choices:ALL,ans:'grape'},
- {q:'いぬ',choices:ALL2,ans:'dog'}],why:'集めた絵が図鑑にシールで貼られていく想像がしやすい様式。'},
-{tag:'様式3｜シルエット',title:'「さかな」は どれ？',kind:'pic',style:'mono',qs:[
- {q:'さかな',choices:ALL,ans:'fish'},
- {q:'くるま',choices:ALL2,ans:'car'}],why:'形だけで選ぶので、文字を読むことに集中できる（色で当てられない）。'},
-{tag:'様式4｜切り紙',title:'「ねこ」は どれ？',kind:'pic',style:'kirigami',qs:[
- {q:'ねこ',choices:ALL,ans:'cat'},
- {q:'ばなな',choices:ALL2,ans:'banana'}],why:'切り紙の影で絵に立体感が出る。単語の意味する物の形が際立つ。'},
-{tag:'様式5｜パステル水彩風',title:'「ぶた」は どれ？',kind:'pic',style:'pastel',tileCls:'pasteltile',qs:[
- {q:'ぶた',choices:ALL,ans:'pig'},
- {q:'はな',choices:ALL2,ans:'flower'}],why:'淡い色の絵本寄りの様式。読みの練習が「絵本を読んでいる」感覚に近づく。'},
-{tag:'様式6｜ドット絵',title:'「いちご」は どれ？',kind:'pixel',qs:[
- {q:'いちご',choices:ALL,ans:'strawberry'},
- {q:'うし',choices:ALL2,ans:'cow'}],why:'ゲーム風ドット絵。英単語版と様式を揃えるか変えるかの比較用。'},
-{tag:'出し方A｜文字を分解して大きく',title:'「う・し」1文字ずつ大きく',kind:'pic',style:'flat',big:true,qs:[
- {q:'う ・ し',choices:ALL,ans:'cow'},
- {q:'と ・ り',choices:ALL2,ans:'bird'}],why:'創造枠。1文字ずつ大きく出すと、音と文字を1つずつ対応させて読める。読み始めの段階向け。'},
-{tag:'出し方B｜文にする',title:'「うし は どれ？」文で出す',kind:'pic',style:'flat',qs:[
- {q:'うし は どれ？',choices:ALL,ans:'cow'},
- {q:'みかん は どれ？',choices:ALL2,ans:'orange'}],why:'創造枠。単語だけでなく短い文を読む練習になる。読む量は少し増える。'},
-].forEach(d=>makeCard('grid-ja',d));
+
+// ---------- random generators (production-style mix) ----------
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function numChoices(ans){const s=new Set([ans]);while(s.size<12){const v=ans+Math.floor(Math.random()*9)-4;if(v>=1&&v<=16)s.add(v);}return shuffle([...s]);}
+function genAdd(){
+ const form='ABCD'[Math.floor(Math.random()*4)];
+ const a=1+Math.floor(Math.random()*8), b=1+Math.floor(Math.random()*8), sum=a+b;
+ if(form==='A')return{form:'A',q:`${a} + ${b} = □`,kind:'num',choices:numChoices(sum),ans:sum};
+ if(form==='B')return{form:'B',q:`□ + ${b} = ${sum}`,kind:'num',choices:numChoices(a),ans:a};
+ if(form==='C')return{form:'C',q:`${a} + □ = ${sum}`,kind:'num',choices:numChoices(b),ans:b};
+ const exprs=new Set([`${a} + ${b}`]);while(exprs.size<12){const x=1+Math.floor(Math.random()*8),y=1+Math.floor(Math.random()*8);if(x+y!==sum)exprs.add(`${x} + ${y}`);}
+ return{form:'D',q:`? + ? = ${sum} になる しきは？`,kind:'expr',choices:shuffle([...exprs]),ans:`${a} + ${b}`};
+}
+const ENW={cow:['cow','a cow'],bird:['bird','a bird'],apple:['apple','an apple'],dog:['dog','a dog'],cat:['cat','a cat'],fish:['fish','a fish'],banana:['banana','a banana'],pig:['pig','a pig'],car:['car','a car'],flower:['flower','a flower'],orange:['orange','an orange'],grape:['grape','a grape'],strawberry:['strawberry','a strawberry'],star:['star','a star']};
+const JAW={cow:'うし',bird:'とり',apple:'りんご',dog:'いぬ',cat:'ねこ',fish:'さかな',banana:'ばなな',pig:'ぶた',car:'くるま',flower:'はな',orange:'みかん',grape:'ぶどう',strawberry:'いちご',star:'ほし'};
+function genVocab(lang){
+ const items=Object.keys(ENW); const ans=items[Math.floor(Math.random()*items.length)];
+ const pool=shuffle(items.filter(x=>x!==ans)).slice(0,11); const choices=shuffle([ans,...pool]);
+ const form=1+Math.floor(Math.random()*3); let q;
+ if(lang==='en'){const[w,aw]=ENW[ans]; q= form===1? w : form===2? `Which one is ${aw}?` : `${aw[0].toUpperCase()+aw.slice(1)}?`;}
+ else{const w=JAW[ans]; q= form===1? w : form===2? `${w}は どれ？` : `${w}は？`;}
+ return{form,q,kind:'pic',choices,ans};
+}
+function makeRandomCard(gridId,def){
+ const grid=document.getElementById(gridId);const card=document.createElement('section');card.className='card';
+ card.innerHTML=`<div class="tag">${def.tag}</div><h3><img class="prince-mini" src="prince.svg"> ${def.title}</h3>
+ <div class="q ${def.en?'en':''}"></div><div class="choices"></div>
+ <div class="status"></div><div class="clicks"></div>
+ <button class="btn">つぎの もんだい →</button>
+ <div class="why"><b>仕様：</b>${def.why}</div>`;
+ grid.appendChild(card);
+ let left=3,done=false,cur=null;
+ const qEl=card.querySelector('.q'),cEl=card.querySelector('.choices'),sEl=card.querySelector('.status'),kEl=card.querySelector('.clicks');
+ function render(){
+  cur=def.gen();left=3;done=false;qEl.textContent=cur.q;sEl.textContent='';kEl.textContent=`出た形式：${def.formName(cur.form)} ／ えらべるのは 3かいまで`;cEl.innerHTML='';
+  cur.choices.forEach(v=>{
+   const d=document.createElement('div');d.className='ch';
+   if(cur.kind==='num'){d.classList.add('num');d.textContent=v;}
+   else if(cur.kind==='expr'){d.classList.add('expr');d.textContent=v;}
+   else{d.innerHTML=pic(v,'flat');}
+   d.onclick=()=>{if(done||d.classList.contains('wrong'))return;
+    const ok=JSON.stringify(v)===JSON.stringify(cur.ans);
+    if(ok){done=true;d.classList.add('right');sEl.innerHTML='🎉 せいかい！';}
+    else{left--;d.classList.add('wrong');
+     if(left<=0){done=true;sEl.textContent='こたえは 緑の わくの ものだよ';[...cEl.children].forEach((c,i)=>{if(JSON.stringify(cur.choices[i])===JSON.stringify(cur.ans))c.style.borderColor='#37b24d';});}
+     else{sEl.textContent=`ちがうみたい。あと ${left}かい`;}}};
+   cEl.appendChild(d);});
+ }
+ card.querySelector('.btn').onclick=render;render();
+}
+makeRandomCard('grid-add',{tag:'本番想定ミックス｜採用',title:'たし算ミックス（形式A〜Dがランダム）',gen:genAdd,formName:f=>`形式${f}`,why:'本番の流れを想定し、形式A〜Dと問題が毎回ランダムに出る形にした確認用カード。'});
+makeRandomCard('grid-en',{tag:'採用仕様｜フラット色面',title:'English words（問題文ランダム）',en:true,gen:()=>genVocab('en'),formName:f=>`( ${f} )`,why:'問題文は (1) 単語のみ／(2) Which one is a 〜?／(3) A 〜? のランダム。絵はフラット色面で統一。英語の (3) は仮置きです。'});
+makeRandomCard('grid-ja',{tag:'採用仕様｜フラット色面',title:'ひらがな単語（問題文ランダム）',gen:()=>genVocab('ja'),formName:f=>`( ${f} )`,why:'問題文は (1) 単語のみ／(2) 〜は どれ？／(3) 〜は？ のランダム。絵はフラット色面で統一。文字の分解表示は入れていません。'});
 </script></body></html>
