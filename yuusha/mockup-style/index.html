@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ゆうしゃのたたかい　王子の作画見本</title>
+<link rel="icon" href="data:,">
+<style>
+  body {
+    margin: 0;
+    color: #194664;
+    background: #fff;
+    font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", "Noto Sans CJK JP", "Yu Gothic", sans-serif;
+  }
+  main { width: min(94%, 944px); margin: clamp(22px, 4vw, 42px) auto; }
+  header { display: flex; align-items: center; gap: 5%; margin: 0 0 24px; }
+  h1 { margin: 0; flex: none; font-size: 25px; letter-spacing: .04em; line-height: 1.5; }
+  h1 small { display: block; color: #287cb9; font-size: 14px; letter-spacing: .06em; }
+  p { margin: 0; font-size: 15px; line-height: 1.85; line-break: strict; text-wrap: pretty; }
+  figure { margin: 0; }
+  figcaption { margin: 24px 0 10px; font-weight: bold; font-size: 17px; }
+  svg { display: block; width: 100%; height: auto; overflow: hidden; stroke-linecap: round; }
+  @media (max-width: 760px) {
+    header { display: block; margin: 0 5px 16px; }
+    h1 { margin-bottom: 8px; font-size: 22px; }
+    p { font-size: 14px; line-height: 1.75; }
+    figcaption { font-size: 15px; margin: 18px 5px 8px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1><small>ゆうしゃのたたかい</small>王子の作画見本</h1>
+    <div>
+      <p>v3の輪郭線や光沢、服のしわと影を省き、王冠の宝石を一つにしました。</p>
+      <p>『さんすうあそび』のお姫さまと同じ約2頭身で、髪と服は各2色のべた塗りです。目は黒い楕円に白い点を一つ。線は眉と口だけで、歩きは原作と同じ8コマです。</p>
+    </div>
+  </header>
+
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 820" role="img" aria-labelledby="fieldTitle">
+    <title id="fieldTitle">草原に立ち、右を向いて歩く王子</title>
+    <defs>
+      <!-- ref_princess_01.svg の座標系。王冠の先が 0、あごが 146、足裏が 270。 -->
+      <g id="eye">
+        <ellipse fill="#251925" rx="7.1" ry="13"/>
+        <circle fill="#FFFEF6" cx="-1.5" cy="-4.5" r="2.7"/>
+      </g>
+      <ellipse id="cheek" fill="#FF9F78" rx="8" ry="5"/>
+      <ellipse id="ear" fill="#FFBD80" rx="11" ry="12"/>
+      <g id="gold" fill="#FFCE34">
+        <path d="M-34 14 L-16.5 22 Q-14 23 -12.5 20 L0 4 L12.5 20 Q14 23 16.5 22 L34 14 L28 39 Q0 32 -28 39Z"/>
+        <path fill="#F49B21" d="M-29.5 33 Q0 26 29.5 33 L28 39 Q0 32 -28 39Z"/>
+        <circle cy="5" r="5"/>
+        <circle cx="-33.5" cy="14.5" r="4.7"/>
+        <circle cx="33.5" cy="14.5" r="4.7"/>
+      </g>
+      <path id="stone" fill="#BD214B" d="M0 15 Q6 19 6 23.5 Q6 27 0 31 Q-6 27 -6 23.5 Q-6 19 0 15"/>
+      <g id="frontHead">
+        <path fill="#A34B31" d="M-69 89 C-69 47 -38 24 0 24 S69 48 69 89 Q69 114 44 119 H-44 Q-69 114 -69 89Z"/>
+        <use href="#ear" x="-51.5" y="103"/>
+        <use href="#ear" x="51.5" y="103"/>
+        <path fill="#FFD798" d="M0 43 C-37 43 -54 65 -54 100 C-54 128 -32 146 0 146 S54 128 54 100 C54 65 37 43 0 43"/>
+        <use href="#cheek" x="-39" y="115.5"/>
+        <use href="#cheek" x="39" y="115.5"/>
+        <path fill="none" stroke="#753D32" stroke-width="3.3" d="M-35 81 Q-28 73 -20 78 M35 81 Q28 73 20 78"/>
+        <use href="#eye" x="-25" y="100.5"/>
+        <use href="#eye" x="25" y="100.5"/>
+        <path fill="none" stroke="#632D32" stroke-width="3.5" d="M-15.5 122 C-8 130 8 130 15.5 122"/>
+        <!-- 短い前髪は茶色の二面。 -->
+        <path fill="#A34B31" d="M-69 92 C-69 47 -38 24 0 24 S69 48 69 94 Q61 90 54 93 Q49 76 29 61 Q29 67 30 70 Q13 67 6 55 Q-6 69 -29 72 L-24 64 Q-47 70 -52 95 Q-60 88 -69 96Z"/>
+        <path fill="#B75730" d="M-69 89 C-69 47 -38 24 0 24 Q19 24 30 34 C18 52 -3 56 -28 60 Q-58 64 -69 89Z"/>
+        <use href="#gold"/>
+        <use href="#stone"/>
+      </g>
+
+      <!-- ななめ向き。振り向く一コマと戦闘の立ち姿で共用。 -->
+      <g id="turnedHead">
+        <path fill="#A34B31" d="M-70 87 C-70 45 -39 24 -3 24 C40 24 69 51 69 90 Q69 115 42 118 H-35 Q-70 118 -70 87Z"/>
+        <use href="#ear" x="58" y="103"/>
+        <path fill="#FFD798" d="M11 43 C-21 43 -40 65 -40 102 C-40 128 -18 146 14 146 C43 146 61 128 61 100 C61 65 42 43 11 43Z"/>
+        <use href="#cheek" x="-18" y="115.5"/>
+        <use href="#cheek" transform="translate(52 115.5) scale(.82 1)"/>
+        <path fill="none" stroke="#753D32" stroke-width="3.3" d="M-12 81 Q-5 73 3 78 M38 78 Q44 73 50 81"/>
+        <use href="#eye" x="-2" y="100.5"/>
+        <use href="#eye" transform="translate(43 100.5) scale(.9 1)"/>
+        <path fill="none" stroke="#632D32" stroke-width="3.5" d="M10 122 C17 130 31 130 37 122"/>
+        <path fill="#A34B31" d="M-70 89 C-70 45 -39 24 -3 24 C40 24 69 51 69 90 Q65 87 60 90 Q57 74 45 61 L45 69 Q34 67 28 55 Q15 70 -8 72 L-4 64 Q-30 70 -36 96Z"/>
+        <path fill="#B75730" d="M-70 89 C-70 45 -39 24 -3 24 Q20 24 36 35 C25 51 6 56 -19 60 Q-56 63 -70 89Z"/>
+        <use href="#ear" x="-38" y="103"/>
+        <use href="#gold"/>
+        <use href="#stone" x="6"/>
+      </g>
+
+      <!-- walk_r_01.svg の横顔。耳の後ろで髪を短く切る。 -->
+      <g id="profile">
+        <path fill="#A34B31" d="M-70 87 C-70 47 -42 24 -4 24 C34 24 65 52 65 89 L-9 124 Q-64 141 -70 87Z"/>
+        <path fill="#FFD798" d="M-6 50 C31 38 64 59 63 93 Q62.5 99 66.5 102 Q72 107 63.5 110 C62 131 45 146 19 146 Q-11 146 -24 119 L-24 68Z"/>
+        <use href="#cheek" x="25" y="115.5"/>
+        <path fill="none" stroke="#753D32" stroke-width="3.3" d="M35 78 Q43 73 50 80"/>
+        <use href="#eye" x="44" y="100.5"/>
+        <path fill="none" stroke="#632D32" stroke-width="3.5" d="M40 122 C44 128 52 129 57 123"/>
+        <path fill="#A34B31" d="M-70 87 C-70 47 -42 24 -4 24 C34 24 65 52 65 92 Q55 85 51 63 L49 70 Q40 66 38 56 Q29 68 12 72 L15 65 Q4 74 2 100 L-7 110 Q-14 130 -34 125Z"/>
+        <path fill="#B75730" d="M-70 87 C-70 47 -42 24 -4 24 Q23 24 40 39 C27 55 5 59 -19 61 Q-54 63 -70 87Z"/>
+        <use href="#ear" x="-7" y="103"/>
+      </g>
+      <g id="sideCrown">
+        <use href="#gold"/>
+        <use href="#stone" transform="translate(11 .55) scale(.94 1)"/>
+      </g>
+
+      <!-- 青は front_blue.png の服と帯、赤は原画のドレスと同じ色。 -->
+      <g id="tunic">
+        <path fill="#3578E8" d="M-35 145 Q0 132 35 145 L32 183 Q34 199 43 214 Q46 219 40 221 Q0 230 -40 221 Q-46 219 -43 214 Q-34 199 -32 183Z"/>
+        <path fill="#3643A5" d="M-32 177 Q0 182 32 177 L33 187 Q0 192 -33 187Z"/>
+      </g>
+      <g id="clasp">
+        <path fill="#F5445D" d="M-33 144 Q-31 139 -24 138 H24 Q31 139 33 144 Q23 156 0 158 Q-23 156 -33 144Z"/>
+        <circle fill="#FFCE34" cy="156" r="6.5"/>
+      </g>
+      <g id="shield">
+        <circle fill="#FFCE34" r="32"/>
+        <circle fill="#3643A5" r="26"/>
+        <path fill="#FFCE34" d="M0-18 L5-6 L18-5 L8 4 L11 16 L0 9 L-11 16 L-8 4 L-18-5 L-5-6Z"/>
+      </g>
+      <g id="sword">
+        <path fill="#DDF5FF" d="M-9-17 V-81 L0-99 L9-81 V-17Z"/>
+        <rect fill="#743337" x="-5" y="-17" width="10" height="36" rx="4"/>
+        <rect fill="#FFCE34" x="-20" y="-20" width="40" height="9" rx="4.5"/>
+        <circle fill="#FFCE34" cy="18" r="6"/>
+        <path fill="#FFCB89" d="M-11-4 Q-7-11 3-10 Q12-10 12-2 V4 Q12 11 3 11 H-4 Q-13 11 -13 2Z"/>
+      </g>
+      <g id="boot">
+        <path d="M-14-28 Q-1-25 12-28 V-17 C20-17 29-12 29-6 Q29 0 22 0 H-9 Q-14 0 -14-5Z"/>
+      </g>
+      <g id="legs">
+        <path fill="#FFE8CD" d="M-31 215 H-5 V251 H-31Z M5 215 H31 V251 H5Z"/>
+        <use href="#boot" fill="#743337" transform="translate(-19 270) scale(-1 1)"/>
+        <use href="#boot" fill="#743337" x="19" y="270"/>
+      </g>
+      <g id="arm">
+        <path fill="#FFCB89" d="M42 163 Q57 175 70 176 L68 195 Q47 194 32 178Z"/>
+        <path fill="#6EBAFF" d="M28 141 Q47 140 58 164 Q57 177 38 182 Q24 175 24 152Z"/>
+      </g>
+      <g id="stand">
+        <path fill="#F5445D" d="M-31 141 Q-57 145 -62 179 Q-70 205 -90 221 Q-96 227 -87 230 Q0 246 87 230 Q96 227 90 221 Q70 205 62 179 Q57 145 31 141Z"/>
+        <use href="#legs"/>
+        <use href="#arm" transform="scale(-1 1)"/>
+        <use href="#arm"/>
+        <use href="#tunic"/>
+        <use href="#clasp"/>
+        <use href="#shield" x="-61" y="193"/>
+        <use href="#sword" transform="translate(69 184) rotate(30)"/>
+        <use href="#frontHead"/>
+      </g>
+      <g id="turn">
+        <path fill="#F5445D" d="M-26 141 C-66 144 -54 189 -91 220 Q-97 225 -90 228 Q-33 245 59 230 Q50 205 47 173 Q43 149 27 141Z"/>
+        <path fill="#FFD5AB" d="M13 214 H38 V249 H13Z"/>
+        <use href="#boot" fill="#743337" x="26" y="270"/>
+        <path fill="#FFE8CD" d="M-36 212 H-10 V250 H-36Z"/>
+        <use href="#boot" fill="#A34B31" x="-23" y="267"/>
+        <use href="#arm"/>
+        <use href="#tunic"/>
+        <use href="#clasp" transform="translate(12 0) scale(.86 1)"/>
+        <path fill="#6EBAFF" d="M-17 142 Q-39 139 -52 167 Q-48 179 -28 181 Q-12 164 -17 142Z"/>
+        <use href="#shield" x="-47" y="193"/>
+        <use href="#sword" transform="translate(69 182) rotate(33)"/>
+        <use href="#turnedHead"/>
+      </g>
+
+      <!-- flowerfield.svg の木と花、castle.svg の遠景を草原の一続きの絵に配置。 -->
+      <g id="castle" fill="#51B8E2">
+        <path d="M31 248H65V315H31Z M54 215H96V309H54Z M85 240H117V315H85Z"/>
+        <path fill="#329DD3" d="M47 221 Q48 219 49 221 L69 248H27Z M74 175 Q75 173 76 175 L98 216H52Z M100 220 Q101 218 102 220 L121 240H81Z"/>
+        <path fill="#329DD3" d="M74 182V155L98 161L77 168V182Z M44 267V259 A4 4 0 0 1 52 259V267Z M70 243V232 A5 5 0 0 1 80 232V243Z M97 259V251 A4 4 0 0 1 105 251V259Z"/>
+      </g>
+      <g id="tree">
+        <path fill="#12674A" d="M699 366Q745 293 744 241Q682 229 655 170L676 163Q705 207 744 206L732 125L791 120L787 225Q844 209 859 153L881 163Q865 229 787 255Q782 315 802 366Z"/>
+        <path fill="#12674A" d="M602 136C616 100 743 107 802 107C896 105 955 161 890 203C865 220 840 210 830 196C810 215 764 216 743 189C717 207 689 201 673 185C629 209 582 179 602 136Z"/>
+        <path fill="#41B665" d="M695 81C719 48 826 55 851 94C899 78 950 128 919 168C902 189 865 192 847 173C824 196 779 188 767 163C733 192 694 174 681 158C638 195 574 174 590 125C597 104 615 91 639 94Q658 66 695 81Z"/>
+        <path fill="#87D774" d="M651 102C654 71 678 55 710 63C750 1 850 34 849 98C848 127 799 140 773 113C763 134 723 136 703 119C684 136 648 126 651 102Z"/>
+      </g>
+      <g id="flower">
+        <path fill="#12674A" d="M-4 0H4V120A4 4 0 0 1 -4 120Z M-3 97C-38 94 -50 76 -53 53Q-13 52 -3 90Z M3 85Q10 46 51 49Q45 79 3 90Z"/>
+        <path d="M-18 -24C-19 -49 18 -51 19 -24C45 -31 54 5 28 11C43 34 12 54 0 31C-14 54 -44 32 -28 10C-55 3 -43 -31 -18 -24Z"/>
+        <circle fill="#FFD04C" r="13"/>
+      </g>
+      <g id="far">
+        <path fill="#F6FFE0" transform="translate(112 -20)" d="M45 152A15 15 0 0 1 45 122H83C92 88 129 76 157 91C189 27 292 44 297 113C312 100 345 104 354 125H383A13.5 13.5 0 0 1 383 152Z"/>
+        <path fill="#F6FFE0" d="M501 238A11 11 0 0 1 501 216H529C535 191 564 182 582 194C605 147 683 159 687 208H712A15 15 0 0 1 712 238Z"/>
+        <use href="#castle" transform="translate(147 -115) scale(1.82)"/>
+      </g>
+      <g id="oak">
+        <use href="#tree" transform="translate(32 60) scale(1.23)"/>
+      </g>
+      <g id="flowers">
+        <use href="#flower" fill="#FF7386" transform="translate(185 507) rotate(-9) scale(1.09)"/>
+        <use href="#flower" fill="#F6FFE0" transform="translate(320 536) rotate(6) scale(.91)"/>
+        <use href="#flower" fill="#F6FFE0" transform="translate(888 512) rotate(-9) scale(1.1)"/>
+      </g>
+    </defs>
+
+    <rect width="1180" height="820" fill="#A7E6F8"/>
+    <g id="landscape">
+      <use href="#far"/><use href="#far" x="1044"/>
+      <!-- 色面を途中で切らず、1044 ずつ同じ曲線をつなぐ。 -->
+      <path fill="#87D774" d="M0 422
+        c146 0 190-50 339-30 158 21 216 87 382 51 139-30 202-21 323-21
+         146 0 190-50 339-30 158 21 216 87 382 51 139-30 202-21 323-21
+         146 0 190-50 339-30 V650 H0Z"/>
+      <use href="#oak" x="-1044"/><use href="#oak"/><use href="#oak" x="1044"/>
+      <path fill="#41B665" d="M0 461
+        c184 0 262 51 482 51 237 0 285-51 562-51
+         184 0 262 51 482 51 237 0 285-51 562-51
+         184 0 262 51 482 51 V660 H0Z"/>
+      <path fill="#87D774" d="M0 555
+        c154 0 242-30 388-9 155 22 258 67 424 40 119-19 144-31 232-31
+         154 0 242-30 388-9 155 22 258 67 424 40 119-19 144-31 232-31
+         154 0 242-30 388-9 V667 H0Z"/>
+      <use href="#flowers"/><use href="#flowers" x="1044"/>
+      <path fill="#DBF29A" d="M0 600
+        c198 0 411 33 591 29 180-4 294-29 453-29
+         198 0 411 33 591 29 180-4 294-29 453-29
+         198 0 411 33 591 29 V820 H0Z"/>
+    </g>
+
+    <g id="prince" transform="translate(590 307) scale(1.51851852)">
+      <ellipse fill="#122659" fill-opacity=".22" cy="270" rx="56" ry="6.6"/>
+      <use id="standing" href="#stand"/>
+      <use id="turning" href="#turn" visibility="hidden"/>
+      <g id="walking" visibility="hidden">
+        <path id="cape" fill="#F5445D" d="M-22 142 C-49 145 -60 178 -99 194 Q-91 227 -20 220 L19 145Z"/>
+        <g id="farLeg">
+          <rect fill="#FFD5AB" x="-12" y="-65" width="24" height="52" rx="8"/>
+          <use href="#boot" fill="#743337"/>
+        </g>
+        <g id="nearLeg">
+          <rect fill="#FFE8CD" x="-12" y="-65" width="24" height="52" rx="8"/>
+          <use href="#boot" fill="#A34B31"/>
+        </g>
+        <g id="walkingBody">
+          <g id="swordArm">
+            <path fill="#FFBA76" d="M32 158 Q45 168 65 168 L65 186 Q32 187 21 174Z"/>
+            <path fill="#3578E8" d="M9 144 Q31 137 46 160 Q47 171 32 181 Q12 176 9 144Z"/>
+            <use href="#sword" transform="translate(64 176) rotate(47)"/>
+          </g>
+          <use href="#tunic"/>
+          <path fill="#F5445D" d="M-9 143 Q15 134 34 142 Q39 156 24 158 Q0 155 -9 143Z"/>
+          <circle fill="#FFCE34" cx="24" cy="156" r="6.5"/>
+          <g id="shieldArm">
+            <path fill="#6EBAFF" d="M-7 142 C-23 142 -30 162 -25 179 Q-16 187 5 179 C12 160 9 142 -7 142Z"/>
+            <use href="#shield" x="-10" y="193"/>
+          </g>
+        </g>
+        <use href="#profile" id="walkingHead"/>
+        <use href="#sideCrown" id="walkingCrown"/>
+      </g>
+    </g>
+  </svg>
+
+  <figure>
+    <figcaption>戦闘時の大きさ</figcaption>
+    <!-- v3の横画面を 1180 × 820 としたときの足元周辺を抜粋。
+         王子の高さは 820 × .17 × 200/120、スライムの描画枠は 820 × .52。 -->
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 356" role="img" aria-labelledby="battleTitle">
+      <title id="battleTitle">剣と盾を持つ王子と、緑のスライム</title>
+      <rect width="1180" height="356" fill="#A7E6F8"/>
+      <path fill="#87D774" d="M0 113 C215 113 320 221 556 222 C832 223 981 107 1180 107 V356 H0Z"/>
+      <path fill="#DBF29A" d="M0 221 C216 194 417 237 609 229 S952 191 1180 212 V356 H0Z"/>
+      <g transform="translate(410 58) scale(.86049383)">
+        <ellipse fill="#122659" fill-opacity=".22" cy="270" rx="56" ry="6.6"/>
+        <use href="#turn"/>
+      </g>
+      <g id="slime" transform="translate(697 290.333)">
+        <ellipse fill="#122659" fill-opacity=".22" rx="129" ry="13.5"/>
+        <path fill="#39BC86" d="M-12-218 Q-1-233 10-218 C39-173 88-170 126-124 C161-82 184-36 133-16 C80 5 -82 5 -135-16 C-189-37 -158-90 -126-124 C-88-165 -42-173 -12-218Z"/>
+        <use href="#cheek" transform="translate(-83 -59) scale(1.84)"/>
+        <use href="#cheek" transform="translate(63 -59) scale(1.84)"/>
+        <use href="#eye" transform="translate(-57 -87) scale(1.84)"/>
+        <use href="#eye" transform="translate(37 -87) scale(1.84)"/>
+        <path fill="none" stroke="#632D32" stroke-width="6.4" d="M-39-50 C-25-35 5-35 19-50"/>
+      </g>
+    </svg>
+  </figure>
+</main>
+
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const move = (node, value) => node.setAttribute('transform', value);
+  const prince = byId('prince'), landscape = byId('landscape');
+  const poses = [byId('standing'), byId('turning'), byId('walking')];
+  const nearLeg = byId('nearLeg'), farLeg = byId('farLeg');
+  const body = byId('walkingBody'), head = byId('walkingHead'), crown = byId('walkingCrown');
+  const shield = byId('shieldArm'), sword = byId('swordArm'), cape = byId('cape');
+
+  // walk_r_01〜08 の手前の足（位置、靴の角度、すねの角度）。奥の足は半周ずらす。
+  // ドレスより裾が短いので、6コマ目だけすねの上端を内側に寄せる。
+  const feet = [
+    [43, 268.361, -10, -6], [21.5, 270, 0, -10], [0, 270, 0, 0], [-21.5, 270, 0, 10],
+    [-43, 263.428, 18, -3], [-51, 251.048, 27, 11], [-27, 254.773, 9, 17], [13, 259.866, -7, 9]
+  ];
+  function setFoot(leg, [x, y, pitch, bend]) {
+    move(leg, `translate(${x} ${y}) rotate(${pitch})`);
+    move(leg.firstElementChild, `rotate(${bend} 0 -14)`);
+  }
+  function setStep(k) {
+    setFoot(nearLeg, feet[k]);
+    setFoot(farLeg, feet[(k + 4) % 8]);
+    const phase = k % 4;
+    const y = [0, 3, 0, -3][phase];
+    const x = [3, 4, 5, 4][phase];
+    const tilt = [1, 2, 0, -1, 0, 2, 1, -1][k];
+    move(body, `translate(0 ${y})`);
+    move(head, `translate(${x} ${y * .68})`);
+    move(crown, `translate(${x - 4} 0) rotate(${tilt} 0 5)`);
+
+    // 剣と盾を持つ腕は振り幅を小さくする。マントの裾も同じコマで切り替える。
+    const swing = [27, 18, 3, -17, -29, -22, -3, 16][k];
+    move(shield, `rotate(${swing} -7 151)`);
+    move(sword, `rotate(${-swing * .21} 14 151)`);
+    const edge = [194, 199, 193, 189][phase];
+    cape.setAttribute('d', `M-22 142 C-49 145 -60 ${edge - 16} -99 ${edge} Q-91 ${edge + 32} -20 ${220 + y} L19 145Z`);
+  }
+
+  // v51 の playScene と同じ正面 → 振り向き → 8コマ×4周 → 振り向き → 正面。
+  const stand = 900, turn = 100, walk = 2400, distance = 1044;
+  const startWalk = stand + turn, endWalk = startWalk + walk;
+  const duration = endWalk + turn + stand;
+  let pose = 0, step = -1, previous = -1;
+  function draw(ms) {
+    const t = Math.max(0, Math.min(1, (ms - startWalk) / walk));
+    const next = ms < stand || ms >= endWalk + turn ? 0 : ms < startWalk || ms >= endWalk ? 1 : 2;
+    if (next !== pose) {
+      poses[pose].setAttribute('visibility', 'hidden');
+      poses[next].setAttribute('visibility', 'visible');
+      pose = next;
+    }
+    if (pose === 2) {
+      const k = (6 + Math.floor(t * 32)) % 8;
+      if (k !== step) setStep(k);
+      step = k;
+    }
+    if (previous === t) return;
+    previous = t;
+    // 歩き出しは王子が先に進み、終盤で背景が追いつく。
+    const u = t < .72 ? t / .72 : (1 - t) / .28;
+    const dx = 265 * u * u * (3 - 2 * u);
+    move(prince, `translate(${590 + dx} 307) scale(${410 / 270})`);
+    move(landscape, `translate(${dx - distance * t} 0)`);
+  }
+
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let start, frame;
+  function animate(now) {
+    if (start === undefined) start = now;
+    draw((now - start) % duration);
+    frame = requestAnimationFrame(animate);
+  }
+  function restart() {
+    cancelAnimationFrame(frame);
+    start = undefined;
+    draw(0);
+    if (!reduced.matches) frame = requestAnimationFrame(animate);
+  }
+  reduced.addEventListener('change', restart);
+  restart();
+})();
+</script>
+</body>
+</html>
