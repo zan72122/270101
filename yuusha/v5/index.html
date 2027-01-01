@@ -2,12 +2,12 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<!-- ゆうしゃのたたかい v4
+<!-- ゆうしゃのたたかい v5
  作画見本の王子・スライム・草原を使用。服と髪は各2色、目に白い点をひとつ。
  8コマの歩幅と道の移動を同じ時計で進める。場面の色は各色面に一度だけ反映する。
 -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<title>ゆうしゃのたたかい v4</title>
+<title>ゆうしゃのたたかい v5</title>
 <link rel="icon" href="data:,">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
@@ -149,16 +149,16 @@ svg{display:block;overflow:visible;width:100%;height:auto;pointer-events:none;st
 
 /* Arrival, hit at 440 ms and recovery. */
 .enter .actor{animation:var(--arrival) .72s ease-out}
-.slime{--arrival:inflate;--hit:jellyBounce;--exit:flatten}
-.goblin{--arrival:hop;--hit:stagger;--exit:tumble}
-.ghost{--arrival:appear;--hit:fadeAway;--exit:ascend}
-.skeleton{--arrival:assemble;--hit:boneClatter}
-.bat{--arrival:swoop;--hit:backflip;--exit:spiral}
-.mushroom{--arrival:sprout;--hit:stemBend;--exit:wilt}
-.golem{--arrival:land;--hit:stoneJolt}
-.wizard{--arrival:conjure;--hit:spellMisfire}
-.dragon{--arrival:descend;--hit:rearUp;--exit:roll}
-.king{--arrival:reveal;--hit:royalFlinch;--exit:vanishKing}
+.slime{--arrival:inflate}
+.goblin{--arrival:hop}
+.ghost{--arrival:appear}
+.skeleton{--arrival:assemble}
+.bat{--arrival:swoop}
+.mushroom{--arrival:sprout}
+.golem{--arrival:land}
+.wizard{--arrival:conjure}
+.dragon{--arrival:descend}
+.king{--arrival:reveal}
 @keyframes inflate{0%{transform:scale(.15,.08)}54%{transform:scale(.92,1.12)}75%{transform:scale(1.05,.93)}}
 @keyframes hop{0%{transform:translate(75px,-14px)}46%{transform:translate(12px,0)}68%{transform:translate(4px,-8px)}}
 @keyframes appear{from{transform:translate(-14px,10px);opacity:0}60%{transform:translateY(-8px);opacity:1}}
@@ -171,81 +171,14 @@ svg{display:block;overflow:visible;width:100%;height:auto;pointer-events:none;st
 @keyframes conjure{0%{transform:scale(.06);opacity:0}70%{transform:scale(1.07);opacity:1}}
 @keyframes descend{0%{transform:translate(32px,-64px)}75%{transform:translateY(-10px)}}
 @keyframes reveal{from{transform:scale(.72);opacity:0}80%{transform:scale(1.04);opacity:1}}
-/* Extra joints are nested inside the idle poses, so the two motions compose. */
-.hit .actor,.hit .hitPart{animation:var(--hit) .9s var(--impact) ease-out}
-.hitOnly{opacity:0}
-@keyframes jellyBounce{
- 12%{transform:scale(1.29,.56)}34%{transform:translate(8px,-11px) scale(.77,1.27)}
- 54%{transform:translateX(6px) scale(1.17,.8)}72%{transform:scale(.92,1.1)}87%{transform:scale(1.04,.95)}
-}
-@keyframes stagger{18%{transform:translate(5px,-5px) rotate(12deg)}41%{transform:translateX(13px) rotate(4deg)}65%{transform:translate(4px,-3px) rotate(-6deg)}}
-@keyframes clubSwing{23%{transform:rotate(72deg)}48%{transform:rotate(-19deg)}68%{transform:rotate(21deg)}}
-@keyframes earFlop{16%{transform:rotate(-49deg)}36%{transform:rotate(22deg)}57%{transform:rotate(-15deg)}}
-@keyframes fadeAway{
- 17%{transform:translate(14px,5px) skewX(-13deg) scale(.85,1.04);opacity:.64}
- 39%{transform:translate(22px,6px) skewX(9deg) scale(.48,1.12);opacity:.32}
- 68%{transform:translate(3px,-3px) scale(1.12,.92);opacity:.92}
-}
-@keyframes ghostGasp{16%,44%{transform:scale(2.1,1.8)}72%{transform:scale(.82,.7)}}
-@keyframes boneClatter{10%,30%{transform:translateX(6px)}20%,40%{transform:translateX(-2px)}54%{transform:translateX(3px)}}
-@keyframes skullPop{19%{transform:translate(9px,-13px) rotate(14deg)}41%{transform:translate(-6px,-7px) rotate(-9deg)}57%{transform:translateY(3px)}69%{transform:translateY(-3px) rotate(6deg)}}
-@keyframes armsApart{18%{transform:scaleX(1.5) translateY(-7px)}39%{transform:scaleX(1.22) rotate(11deg)}58%{transform:rotate(-8deg)}77%{transform:rotate(4deg)}}
-@keyframes ribTwist{15%,42%{transform:rotate(-16deg)}29%,53%{transform:rotate(12deg)}70%{transform:rotate(-5deg)}}
-.hit .bat .actor{transform-origin:60px 54px;animation-timing-function:ease-in-out}
-@keyframes backflip{
- 8%{transform:translateY(5px) rotate(-12deg)}
- 44%{transform:translate(14px,-11px) rotate(181deg) scale(.88)}
- 80%{transform:translate(7px,7px) rotate(375deg)}
- 100%{transform:rotate(360deg)}
-}
-@keyframes tuckWings{23%,53%{transform:rotate(-49deg) scaleX(.48)}78%{transform:rotate(20deg) scaleX(1.12)}}
-@keyframes stemBend{12%{transform:skewX(-9deg) scaleY(.85)}35%{transform:skewX(5deg)}62%{transform:skewX(-3deg)}}
-@keyframes capWobble{12%{transform:rotate(18deg) scale(1.12,.77)}29%{transform:rotate(-16deg)}46%{transform:rotate(12deg)}64%{transform:rotate(-8deg)}81%{transform:rotate(4deg)}}
-@keyframes stoneJolt{9%{transform:translateX(8px)}19%{transform:translateX(3px)}31%{transform:translateX(6px)}46%{transform:translateX(4px)}60%{transform:translateX(4px) scaleY(.95)}}
-@keyframes crackFlash{6%,25%,42%{opacity:1}32%{opacity:.45}78%{opacity:0}}
-@keyframes leafShake{12%{transform:rotate(-44deg)}28%{transform:rotate(32deg)}45%{transform:rotate(-19deg)}67%{transform:rotate(9deg)}}
-@keyframes spellMisfire{17%{transform:translateX(8px) scaleY(.86)}41%{transform:translateX(6px) scaleY(1.03)}64%{transform:translateX(3px) scaleY(.97)}}
-@keyframes hatSlip{23%{transform:translate(7px,3px) rotate(23deg)}54%{transform:translate(-3px,-5px) rotate(-13deg)}76%{transform:rotate(6deg)}}
-@keyframes starFlicker{
- 10%{transform:scale(1.48)}19%,44%{opacity:.12;transform:rotate(65deg) scale(.6)}
- 31%{opacity:1;transform:rotate(144deg) scale(1.33)}59%{opacity:1;transform:rotate(216deg) scale(1.18)}
- 100%{transform:rotate(360deg)}
-}
+/* The battle clock poses these groups inside the untouched idle drawings. */
+.fxPart{opacity:0}
+.hit .bat .actor{transform-origin:60px 54px}
 .hit .dragon .actor{transform-origin:79px 110px}
-@keyframes rearUp{22%{transform:rotate(16deg)}38%{transform:rotate(13deg)}57%{transform:translateX(7px) rotate(-3deg) scaleY(.94)}78%{transform:rotate(3deg)}}
-@keyframes snort{16%,30%{transform:rotate(12deg)}53%{transform:rotate(-5deg)}}
-@keyframes royalFlinch{12%{transform:translateX(5px) scale(.93,.9)}36%{transform:translateX(4px) scale(1.04,1.01)}67%{transform:scale(.98,.97)}}
-@keyframes capeFlare{11%{transform:scaleX(.84)}34%{transform:scale(1.49,.76) skewX(-10deg)}55%{transform:scale(1.18,1.05) skewX(8deg)}73%{transform:scale(1.24,.89)}}
-@keyframes gemGlint{8%{opacity:0;transform:scale(.1)}26%,43%{opacity:1;transform:scale(1.1) rotate(45deg)}70%,100%{opacity:0;transform:scale(.1) rotate(90deg)}}
-
-/* Defeats share one clock with the eight stars. */
-.defeat .contact{animation:loseShadow var(--defeat) forwards}
-@keyframes loseShadow{30%{opacity:1}to{opacity:0}}
-.defeat .breath,.defeat .breath g{animation-play-state:paused}
-.defeat .actor{animation:var(--exit,none) var(--defeat) ease-in-out forwards}
-@keyframes flatten{22%{transform:scale(1.12,.79)}41%{transform:scale(.78,1.23)}68%{transform:scale(1.14,.21);opacity:1}to{transform:scale(.58,.02);opacity:0}}
 .defeat :is(.goblin,.ghost,.bat,.dragon) .actor{transform-origin:60px 60px}
-@keyframes tumble{24%{transform:translate(-5px,-3px) rotate(-13deg)}57%{transform:translate(6px,-10px) rotate(64deg)}76%{transform:translate(7px,-4px) rotate(91deg)}88%{transform:translate(7px,-7px) rotate(85deg)}to{transform:translate(7px,-4px) rotate(90deg)}}
-@keyframes ascend{35%{transform:translateY(6px) rotate(-22deg)}65%{opacity:1}to{transform:translateY(-74px) rotate(360deg) scale(.25);opacity:0}}
-.defeat .skeleton :is(.skull,.ribs,.bonyArms,.bonyLegs){animation:fallApart var(--defeat) ease-in forwards;transform-origin:60px 60px}
-.defeat .skull{--fall:47px;--tilt:19deg}
-.defeat .bonyArms{--fall:14px;--tilt:-4deg}
-.defeat .ribs{--fall:16px;--tilt:6deg}
-.defeat .bonyLegs{--fall:0px;--tilt:0deg}
-@keyframes fallApart{24%{transform:translateY(-5px)}60%{transform:translateY(var(--fall)) rotate(var(--tilt))}77%{transform:translateY(calc(var(--fall) - 7px))}to{transform:translateY(var(--fall)) rotate(var(--tilt))}}
-@keyframes spiral{29%{transform:translate(-9px,-9px) rotate(-52deg)}78%{transform:translate(9px,31px) rotate(195deg) scale(.52);opacity:1}to{transform:translateY(48px) rotate(180deg) scale(.05);opacity:0}}
-@keyframes wilt{20%{transform:rotate(8deg)}50%{transform:rotate(-10deg) scaleY(.74)}82%{transform:scale(1.13,.23)}to{transform:scale(.32,.05);opacity:0}}
-.defeat .golem :is(.stoneHead,.stoneBody,.fist){animation:collapse var(--defeat) ease-in-out forwards}
-.defeat .stoneHead{--drop:53px}
-.defeat .stoneBody{--drop:21px}
-.defeat .fist{--drop:22px}
-@keyframes collapse{18%,34%{transform:translateX(2px)}26%{transform:translateX(-3px)}65%{transform:translateY(var(--drop))}79%{transform:translateY(calc(var(--drop) - 6px))}to{transform:translateY(var(--drop))}}
-.defeat .wizard .mage{animation:magicAway var(--defeat) ease-in forwards}
-.defeat .wizard .hat{animation:loseHat var(--defeat) ease-in-out forwards}
-@keyframes magicAway{20%{transform:scale(1.04)}63%,100%{transform:scale(.08);opacity:0}}
-@keyframes loseHat{33%{transform:translateY(-8px) rotate(-14deg)}72%{transform:translateY(56px) rotate(3deg)}83%{transform:translateY(50px) rotate(-5deg)}to{transform:translateY(57px)}}
-@keyframes roll{25%{transform:rotate(-12deg)}56%{transform:translate(5px,-12px) rotate(60deg)}79%{transform:translate(9px,-3px) rotate(97deg)}to{transform:translate(8px,-2px) rotate(90deg)}}
-@keyframes vanishKing{28%{transform:scale(1.05)}66%{transform:scale(.87,.62);opacity:1}to{transform:scale(.05);opacity:0}}
+.defeat .breath,.defeat .breath g{animation-play-state:paused}
+.defeat .contact{animation:loseShadow var(--defeat) forwards}
+@keyframes loseShadow{35%{opacity:1}to{opacity:0}}
 
 /* Battle theatre */
 #scrEncounter{--foe:min(52vh,71vw);--spacing:min(35vh,37vw);--arm:min(17vh,16vw);--reach:calc(var(--spacing) * .41);--swing:1.4s}
@@ -268,9 +201,9 @@ svg{display:block;overflow:visible;width:100%;height:auto;pointer-events:none;st
 @keyframes thrust{18%{transform:rotate(-18deg)}33%,58%{transform:rotate(-11deg)}}
 .hurt .figure{animation:stumble .54s ease-out;transform-origin:0 270px}
 @keyframes stumble{23%{transform:rotate(-11deg)}58%{transform:rotate(4deg)}}
-#slashFx{opacity:0;pointer-events:none;position:absolute;top:calc(var(--road) - var(--arm) * 1.53);left:calc(50% - var(--spacing) + var(--reach) + var(--arm) * .52);width:var(--spacing);height:calc(var(--arm) * 1.26);transform-origin:0 60%}
+#slashFx{opacity:0;pointer-events:none;position:absolute;top:calc(var(--road) - var(--arm) * 1.16);left:calc(50% - var(--spacing) + var(--reach) + var(--arm) * .52);width:calc(var(--spacing) * .54);height:calc(var(--arm) * .68);transform-origin:0 60%}
 #slashFx svg{height:100%}
-#slashFx.go{animation:cut .68s calc(var(--impact) - .12s) ease-out both}
+#slashFx.go{animation:cut .27s calc(var(--impact) - .07s) ease-out both}
 @keyframes cut{from{opacity:0;transform:scaleX(.12) rotate(-28deg)}20%{opacity:1;transform:scaleX(.94) rotate(-4deg)}58%{opacity:1;transform:scaleX(1.06) rotate(6deg)}to{transform:scaleX(1.17) rotate(16deg);opacity:0}}
 #scrQuestion.confirming{display:block;pointer-events:none;animation:ack .085s linear forwards}
 @keyframes ack{0%{opacity:.94}100%{opacity:0}}
@@ -335,6 +268,8 @@ svg{display:block;overflow:visible;width:100%;height:auto;pointer-events:none;st
 #resultArt,#nap{width:min(31vh,49vw);margin:0 auto}
 #resultBody,#breakModal p{font-size:min(2.7vh,4.2vw);line-height:1.75}
 @media(max-aspect-ratio:1/1){
+ /* Room above a flying skull and to either side of a spread wing. */
+ #encMonster:is(.hit,.defeat){width:min(47vh,65vw);transition:width .26s ease-out}
  .zgrid{grid-template-columns:repeat(3,1fr);gap:1.45vh 2vw}
  .zcell>svg{height:min(12.25vh,25vw)}.zname{font-size:min(2.15vh,3.7vw)}
  .zcell:last-child{grid-column:2}
@@ -593,7 +528,7 @@ svg{display:block;overflow:visible;width:100%;height:auto;pointer-events:none;st
  <div id="encMonster" class="center"></div>
  <div id="slashFx"><svg viewBox="0 0 200 100" preserveAspectRatio="none">
   <path fill="#FFFEF6" d="M0 4Q80 73 199 40Q86 109 0 4Z"/>
-  <path fill="#FFCE34" d="M122 19L131 45 159 46 137 63 145 90 122 74 99 90 107 63 85 46 113 45Z"/></svg></div>
+  <path fill="#FFCE34" transform="translate(66 29) scale(.46)" d="M122 19L131 45 159 46 137 63 145 90 122 74 99 90 107 63 85 46 113 45Z"/></svg></div>
  <div id="encPrince"></div><div id="encHint" class="center"></div>
  <button class="tool close" id="demoExit" title="ずかんに もどる"></button>
 </section>
@@ -926,7 +861,7 @@ function setScene(i){
 // One dot in each eye, a pair of peach cheeks and a short mouth.
 // Keep the small shapes inline so the guide can recolour every visible part.
 const both=art=>art+g('translate(120 0) scale(-1 1)',art);
-const hitPart=(motion,x,y,art,flash=false)=>`<g class="hitPart${flash?' hitOnly':''}" style="--hit:${motion};transform-origin:${x}px ${y}px">${art}</g>`;
+const joint=(part,x,y,art,hidden=false)=>`<g data-part="${part}"${hidden?' class="fxPart"':''} style="transform-origin:${x}px ${y}px">${art}</g>`;
 const eye=(x,y,k=1)=>at(x,y,e('#251925',0,0,7.1,13)+e(cream,-1.5,-4.5,2.7),k);
 const cheeks=(x,y,space,k)=>e('#FF9F78',x-space,y,8*k,5*k)+e('#FF9F78',x+space,y,8*k,5*k);
 const eyes=(x,y,space,k)=>eye(x-space,y,k)+eye(x+space,y,k);
@@ -934,47 +869,51 @@ const smile=(x,y,k)=>at(x,y,line(cocoa,3.5,'M-15.5 0C-8 8 8 8 15.5 0'),k);
 const face=(x,y,space,k)=>cheeks(x,y+15*k,space+13*k,k)+eyes(x,y,space,k)+smile(x,y+22*k,k);
 function slime(){
  // The 1180×820 reference has a 426.4-wide monster box.
- return at(60,110,
+ const jelly=at(60,110,
   p('#39BC86','M-12-218 Q-1-233 10-218 C39-173 88-170 126-124 C161-82 184-36 133-16 C80 5 -82 5 -135-16 C-189-37 -158-90 -126-124 C-88-165 -42-173 -12-218Z')+
   cheeks(-10,-59,73,1.84)+eyes(-10,-87,47,1.84)+
   line(cocoa,6.4,'M-39-50 C-25-35 5-35 19-50'),120/426.4);
+ return joint('jelly',60,110,jelly)+joint('leftBlob',60,110,jelly,true)+joint('rightBlob',60,110,jelly,true);
 }
 function goblin(){
  const green='#7BC957',leaf='#42965C',boot='#824134';
  const ear=p(green,'M34 32Q21 32 7 19Q5 43 32 51Z')+p(leaf,'M31 38Q20 35 13 29Q16 41 28 45Z');
- const head=both(hitPart('earFlop',31,41,ear))+p(green,'M60 15C39 15 28 29 27 46C25 63 40 71 60 71S95 63 93 46Q91 15 60 15Z')+
+ const head=both(joint('earFlop',31,41,ear))+p(green,'M60 15C39 15 28 29 27 46C25 63 40 71 60 71S95 63 93 46Q91 15 60 15Z')+
  p(leaf,'M30 34Q33 15 49 13L46 6Q55 7 60 11Q69 5 78 7L74 13Q87 17 91 34Q78 33 68 25L70 31Q59 30 53 24Q46 31 30 34Z')+
  face(57.5,46,13,.51)+p(cream,'M50 58L54 59L52 64Z M62 59L66 58L64 64Z');
- const club=p('#A34B31','M88 87L102 49C106 38 119 44 115 54L95 90Z')+
-  p(green,'M78 71L89 76Q97 69 101 78C104 88 94 93 88 87L75 83Z');
- return both(p(boot,'M39 88H54V107Q54 110 50 110H33Q28 110 29 105Q30 100 39 99Z'))+
-  anim('club',80,72,hitPart('clubSwing',81,77,club))+p(green,'M42 65Q27 64 23 80C20 93 35 94 37 84L45 79Z')+
+ const club=p('#A34B31','M88 87L102 49C106 38 119 44 115 54L95 90Z');
+ const hand=p(green,'M78 71L89 76Q97 69 101 78C104 88 94 93 88 87L75 83Z');
+ return anim('club',80,72,joint('looseClub',93,83,club))+
+  joint('goblinBody',60,110,both(p(boot,'M39 88H54V107Q54 110 50 110H33Q28 110 29 105Q30 100 39 99Z'))+
+  anim('club',80,72,hand)+p(green,'M42 65Q27 64 23 80C20 93 35 94 37 84L45 79Z')+
   p('#FF943A','M43 60H77L87 96Q60 100 33 96Z')+p(boot,'M37 81Q60 85 83 81L85 89Q60 93 35 89Z')+
-  anim('nod',60,67,head);
+  anim('nod',60,67,head));
 }
 function ghost(){
  const sheet=p(cream,'M51 13C24 13 17 34 17 55Q17 75 10 87Q9 92 23 87Q27 99 41 91C61 108 94 99 110 75Q114 67 107 69C73 77 96 13 51 13Z');
  const hand=p('#C4E6FF','M32 58C33 77 12 70 8 56Q7 50 14 53Q22 58 32 58Z');
- return anim('waveLeft',27,60,hand)+sheet+
+ return joint('spirit',50,90,sheet+eyes(48,47,13,.52)+e(cocoa,48,61,5,8),true)+
+  joint('sheet',50,96,anim('waveLeft',27,60,hand)+sheet+
   anim('waveRight',78,58,p('#C4E6FF','M72 59Q84 59 92 49C97 46 99 52 94 62Q78 79 72 59Z'))+
-  cheeks(48,55,20,.52)+eyes(48,47,13,.52)+hitPart('ghostGasp',48,61,e(cocoa,48,61,4.2,5.1));
+  cheeks(48,55,20,.52)+eyes(48,47,13,.52)+joint('ghostGasp',48,61,e(cocoa,48,61,4.2,5.1)));
 }
 function skeleton(){
- const bone='#FFFADE',joint='#A6DCF1';
+ const bone='#FFFADE',spine='#A6DCF1';
  const legs=both(p(bone,'M44 86H52V106Q52 110 48 110H34Q30 110 31 106Q32 101 44 101Z'));
- const ribs=rect(joint,56,54,8,35,4)+p(bone,'M44 63Q59 59 76 63L77 68Q59 65 43 68Z M43 72Q60 69 77 72L76 77Q60 74 44 77Z M42 82Q60 86 78 82Q80 92 60 93Q42 92 42 82Z');
- const hands=both(p(bone,'M42 62Q28 63 23 78C11 81 18 97 28 92Q35 89 30 81Q34 71 42 70Z'));
+ const ribs=rect(spine,56,54,8,35,4)+p(bone,'M44 63Q59 59 76 63L77 68Q59 65 43 68Z M43 72Q60 69 77 72L76 77Q60 74 44 77Z M42 82Q60 86 78 82Q80 92 60 93Q42 92 42 82Z');
+ const arm=p(bone,'M42 62Q28 63 23 78C11 81 18 97 28 92Q35 89 30 81Q34 71 42 70Z');
+ const hands=joint('leftArm',30,77,arm)+joint('looseBone',90,77,g('translate(120 0) scale(-1 1)',arm));
  const head=p(bone,'M60 8C37 8 27 20 27 37Q27 50 41 52L43 58Q44 61 50 61H70Q77 61 78 53Q94 50 93 37C93 20 83 8 60 8Z')+
   eyes(58,35,14,.67)+p('#543B4C','M56 46Q58 42 60 46L61 49H55Z')+
   line(cocoa,1.8,'M48 52Q58 56 68 52 M54 53V57 M62 53V57');
- return anim('bonyLegs',60,91,legs)+anim('ribs',60,83,hitPart('ribTwist',60,78,ribs))+
-  anim('bonyArms',60,64,hitPart('armsApart',60,64,hands))+anim('skull',60,55,hitPart('skullPop',60,40,head));
+ return joint('boneFeet',60,105,legs)+joint('ribs',60,78,ribs)+
+  anim('bonyArms',60,64,hands)+anim('skull',60,55,joint('skull',60,35,head));
 }
 function bat(){
  const purple='#A375D6';
  const wing=p('#8556C4','M43 48Q29 26 2 34Q9 44 6 65Q18 58 24 73Q33 64 42 78Z');
  const ears=p(purple,'M37 50Q26 33 30 13Q45 16 51 39Z')+p('#FA94AD','M39 43Q34 32 34 23Q43 28 46 42Z');
- return both(anim('batWing',40,53,hitPart('tuckWings',40,53,wing)))+both(ears)+
+ return both(anim('batWing',40,53,joint('tuckWings',40,53,wing)))+both(ears)+
   p(purple,'M60 32C24 32 24 80 47 84L49 92L56 86H64L71 92L73 84C96 80 96 32 60 32Z')+
   face(59,56,10.5,.48)+p(cream,'M52 67L56 68L54 73Z M62 68L66 67L64 73Z');
 }
@@ -982,36 +921,37 @@ function mushroom(){
  const body='#FFE5A5',boot='#984929';
  const cap=p(berry,'M9 51C9 34 30 8 58 8C86 8 111 33 111 50C111 63 87 62 60 62S9 64 9 51Z')+
   e(cream,56,28,14,12)+e(cream,26,45,7.5,9)+e(cream,91,42,8.5,10);
- return both(p(boot,'M40 91H56V106Q56 110 51 110H35Q31 110 31 106Q31 101 40 100Z'))+
+ return joint('stem',60,110,both(p(boot,'M40 91H56V106Q56 110 51 110H35Q31 110 31 106Q31 101 40 100Z'))+
   both(anim('mushHand',37,81,p(body,'M39 77Q29 80 22 74C17 69 13 77 18 85Q26 95 39 88Z')))+
   p(body,'M35 53Q37 63 29 81C22 99 41 102 60 102S97 99 91 81Q84 64 85 53Z')+
-  face(58,77,11.5,.47)+anim('cap',60,57,hitPart('capWobble',60,57,cap));
+  face(58,77,11.5,.47))+anim('cap',60,57,joint('cap',60,57,cap));
 }
 function golem(){
  const clay='#D78B53',rock='#AA5D43';
  const fist=p(clay,'M10 56L25 59Q30 60 29 67L26 83Q25 89 19 88L6 85Q1 84 2 78L4 61Q5 55 10 56Z');
  const sprout=p('#49AA59','M60 24Q57 10 43 8Q43 20 57 21V26H62V20Q78 19 79 4Q62 4 60 24Z');
- const cracks='M29 68L44 64L51 70L64 58M51 70L48 79L60 89M51 70L67 72L72 67L87 74';
+ const cracks='M14 53L31 61L39 59L51 70L64 56M51 70L48 79L60 89M51 70L67 72L72 64L87 70L105 53';
+ const fissure=d=>joint('crackFlash',60,69,line('#793831',8,d)+line(gold,5.5,d)+line(cream,2,d),true);
  return both(anim('clayFoot',44,88,p(rock,'M35 84H54V105Q54 110 49 110H27Q23 110 23 105L24 100Q25 96 32 96Z')))+
-  anim('stoneBody',60,89,
+  joint('stoneBody',60,89,
    both(p(rock,'M33 39L16 40Q7 42 8 55L22 68L38 62Z'))+
    rect(clay,28,42,64,48,10)+rect(rock,37,62,46,6,3)+rect(rock,41,75,38,6,3)+
-   hitPart('crackFlash',51,70,line(gold,4,cracks)+line(cream,1.8,cracks),true))+
-  anim('stoneHead',60,54,hitPart('leafShake',60,22,sprout)+p(rock,'M34 20H86L94 28V50L87 56H33L26 50V28Z')+
-  rect(clay,31,25,58,27,6)+eyes(58,37,13,.45)+smile(58,45,.41))+
-  both(anim('fist',20,57,fist));
+   fissure(cracks))+
+  anim('stoneHead',60,54,joint('stoneFace',60,49,joint('leafShake',60,22,sprout)+p(rock,'M34 20H86L94 28V50L87 56H33L26 50V28Z')+
+  rect(clay,31,25,58,27,6)+eyes(58,37,13,.45)+smile(58,45,.41)+fissure('M70 22L58 31L63 36L53 43')))+
+  both(anim('fist',20,57,joint('fist',16,74,fist)));
 }
 function wizard(){
  const robe='#6953BB',band='#393982',peach='#FFD798';
  const hat=p(robe,'M24 42Q34 30 40 14Q44 3 52 5L92 17Q97 19 91 21L72 25L83 42C112 56 49 53 20 53Q6 50 24 42Z')+
   p(band,'M29 36Q52 32 77 35L82 42Q54 40 24 42Z');
  const wand=p('#9B5235','M95 98L101 45L106 46L100 99Q97 103 95 98Z')+
-  hitPart('starFlicker',104,39,star(104,39,14))+e(peach,100,76,7);
+  joint('starFlicker',104,39,star(104,39,14))+e(peach,100,76,7);
  const mage=both(p(band,'M35 99H55V110H32Q25 106 35 99Z'))+
   p(robe,'M38 62Q17 64 10 90L26 94L33 83L23 104Q54 108 86 104L78 80L91 89L98 68Q78 57 38 62Z')+
-  e(peach,18,90,6)+e(peach,53,55,27,24)+p(cream,'M27 56C24 73 39 92 53 98C68 90 83 74 79 56Q73 66 53 66T27 56Z')+
+  e(peach,18,90,6)+joint('mageFace',53,70,e(peach,53,55,27,24))+p(cream,'M27 56C24 73 39 92 53 98C68 90 83 74 79 56Q73 66 53 66T27 56Z')+
   cheeks(52,65,18,.4)+eyes(52,59,11,.4)+smile(52,68,.38)+anim('wand',102,76,wand);
- return anim('mage',55,108,mage)+anim('hat',52,45,hitPart('hatSlip',52,45,hat));
+ return joint('mage',55,86,mage)+anim('hat',52,45,joint('hat',52,45,hat));
 }
 function dragon(){
  const orange='#FF8839',wing='#EA5050',belly='#FFE291';
@@ -1022,11 +962,11 @@ function dragon(){
   eyes(41,41,13,.48)+cheeks(41,48,21,.47)+
   p(belly,'M9 60Q9 50 23 50H47Q61 50 62 60Q63 74 36 74Q9 74 9 60Z')+
   e(cocoa,22,56,2)+e(cocoa,39,56,2)+smile(31,63,.56);
- return anim('tail',74,94,tail)+anim('fin',72,65,fin)+
+ return anim('tail',74,94,joint('tail',74,94,tail))+anim('fin',72,65,joint('dragonWing',72,65,fin))+
   p(orange,'M39 53C14 102 40 105 56 105C104 105 86 65 61 50Z')+
   p(belly,'M39 65Q21 100 56 103Q73 83 55 65Z')+
   p(orange,'M34 93Q17 95 19 106Q19 110 25 110H46L49 102Z M68 93Q53 97 54 107Q54 110 60 110H87Q92 96 78 91Z')+
-  p(wing,'M70 74Q59 89 49 81Q47 76 58 68Z')+anim('snout',61,62,hitPart('snort',61,62,head));
+  p(wing,'M70 74Q59 89 49 81Q47 76 58 68Z')+anim('snout',61,62,joint('snort',61,62,head));
 }
 function king(){
  const violet='#824FC3',cloak='#493383',skin='#D6ACFF';
@@ -1034,13 +974,14 @@ function king(){
  const crown=at(60,4,p(gold,'M-21 4L-10 10L0-3L10 10L21 4L18 21Q0 17-18 21Z')+p('#3578E8','M0 5L4 11L0 16L-4 11Z'));
  const head=horns+p(violet,'M60 14C21 14 10 66 44 72H76C110 66 99 14 60 14Z')+
   p(skin,'M31 48Q32 28 47 30L59 39L72 30Q88 29 89 48C91 76 29 76 31 48Z')+
-  face(58,49,11.5,.46)+line(cocoa,1.65,'M41 39L50 42M66 42L75 39')+crown+
-  hitPart('gemGlint',60,15,ray(60,15,15)+ray(60,15,7,'#90ECFF'),true);
+  face(58,49,11.5,.46)+line(cocoa,1.65,'M41 39L50 42M66 42L75 39');
  const cape=p(cloak,'M51 64L13 46Q31 78 5 100Q22 99 30 106Q60 98 90 106Q98 99 115 100Q89 78 107 46L69 64Z');
- return anim('mantle',60,66,hitPart('capeFlare',60,66,cape))+both(p('#342359','M38 97H55V110H30Q23 108 28 104Z'))+
+ return joint('royalBody',60,110,anim('mantle',60,66,joint('capeFlare',60,66,cape))+both(p('#342359','M38 97H55V110H30Q23 108 28 104Z'))+
   both(anim('kingHand',41,78,p(violet,'M44 70Q35 71 21 64L16 80Q29 87 40 86Z')+e(skin,18,69,7)))+
   p(violet,'M41 65Q60 58 79 65L88 101Q60 107 32 101Z')+
-  p('#E53B5E','M30 60L60 68L90 60Q84 76 60 77Q35 76 30 60Z')+e(gold,60,76,5)+anim('regal',60,68,head);
+  p('#E53B5E','M30 60L60 68L90 60Q84 76 60 77Q35 76 30 60Z')+e(gold,60,76,5)+anim('regal',60,68,head))+
+  anim('regal',60,68,joint('crown',60,15,crown+
+   joint('gemGlint',60,15,ray(60,15,21,'#90ECFF')+ray(60,15,15)+ray(60,15,6,'#3578E8'),true)));
 }
 const MONSTERS=[
  ['スライム',slime,'#C8F5E2',129*120/426.4],['ゴブリン',goblin,'#FFE5AE',30],
@@ -1052,7 +993,7 @@ const MONSTERS=[
 function monsterSvg(i){
  const m=MONSTERS[i];
  return svg('120 120',`<ellipse class="contact" cx="60" cy="110" rx="${m.radius}" ry="3.8" fill="#122659" fill-opacity=".22"/>
-  <g class="actor"><g class="breath">${m.art}</g></g>`,`class="monster ${m.species}" aria-hidden="true"`);
+  <g class="actor" data-part="${m.species}"><g class="breath">${m.art}</g></g>`,`class="monster ${m.species}" aria-hidden="true"`);
 }
 
 // ===== words (50 items; en + ja share the same picture) =====
@@ -1382,7 +1323,7 @@ function startBattle(){
  questions=shuffle(kinds).slice(0,5).map(k=>k==='en'?genVocab('en',level):k==='ja'?genVocab('ja',level):genAdd(level,k.split(':')[1]));
  qi=0;showEncounter();
 }
-const impactMs=440,defeatMs=1600;
+const impactMs=440,hitMs=1160,defeatMs=1680;
 $('scrEncounter').style.setProperty('--impact',impactMs+'ms');
 $('scrEncounter').style.setProperty('--defeat',defeatMs+'ms');
 function hp(n,damage=false){
@@ -1412,7 +1353,7 @@ function burst(ox,oy,count){
 }
 let motionFrame;
 function resetStage(){
- cancelAnimationFrame(motionFrame);
+ cancelAnimationFrame(motionFrame);clearPose();
  $('scrEncounter').classList.remove('tremor');
  $('scrQuestion').classList.remove('confirming');
  $('encMonster').className='center';$('encPrince').className='';$('slashFx').className='';
@@ -1465,19 +1406,144 @@ function entrance(index,demo){
  if(index===8)for(const v of [-1,1])fx(at(0,0,puff,.19),60+v*24,110,
   [{transform:'scale(.2)',opacity:0},{opacity:1},{transform:`translate(${v*20}px,-6px) scale(1.2)`,opacity:0}],340,650);
 }
+// Each row describes one SVG joint. Keys are [percent, x, y, degrees, scaleX,
+// scaleY, opacity] in the 120-unit drawing. Omitted values use the resting pose.
+// Hits return to rest. Defeats keep their last pose until the next screen.
+const fade=(percent,alpha)=>[percent,0,0,0,1,1,alpha];
+const hitPoses={
+ // A squash hides the handoff from one large slime to two smaller ones.
+ jelly:[[11,4,0,0,1.25,.48],[16,5,0,0,1,.4,0],[79,5,0,0,1,.4,0],[84,4,0,0,1.28,.55],[93,0,0,0,.93,1.12]],
+ leftBlob:[[9,2,0,0,.6,.35,0],[16,-5,-6,-9,.66,.64],[34,-9,-28,-12,.61,.78],[59,-21,0,0,.71,.47],[69,-22,-9,8,.65,.65],[80,-10,0,0,.7,.44],[84,2,0,0,.6,.35,0]],
+ rightBlob:[[9,4,0,0,.6,.35,0],[16,23,-8,6,.66,.65],[41,52,-41,17,.65,.82],[64,45,0,0,.75,.49],[73,39,-7,-9,.66,.62],[80,21,0,0,.7,.44],[84,4,0,0,.6,.35,0]],
+
+ goblinBody:[[14,4,-8,19,.97,.86],[37,1,-9,-10],[55,-6,-6,1,1,.86],[78,-5,-5,-9,.98,.94]],
+ looseClub:[[17,21,-30,20],[31,38,-24,-54],[47,44,21,-114],[58,44,14,-93],[69,44,22,-112],[80,44,22,-112],[91,24,-9,-49]],
+ earFlop:[[15,0,0,-70],[35,0,0,28],[55,0,0,-48],[78,0,0,-31]],
+
+ sheet:[[13,8,4,12,1.13,.68],[31,4,3,-14,.64,1.18],[57,3,1,5,.65,1.1],[77,0,0,-10,.8,1.12],[91,0,2,4,1.07,.94]],
+ spirit:[[8,6,2,0,.74,.76,0],[32,51,-17,15,.76,.8,.65],[58,68,-36,26,.6,.65,.66],[76,56,-27,5,.66,.7,.55],[92,8,-2,0,.7,.81,0]],
+ ghostGasp:[[13,0,4,0,2.8,2.1],[40,0,5,0,2.3,2.8],[77,0,3,0,2.7,2]],
+
+ skeleton:[[9,8],[20,-1],[30,6],[40,0],[50,6],[60,0],[70,6],[80,0],[88,4]],
+ skull:[[16,14,-11,32,.94],[35,-5,-10,-21],[57,7,-11,19,.95],[74,-6,-11,-16],[87,3,4,8]],
+ ribs:[[14,3,3,-30],[28,-3,5,24],[44,1,3,-26],[57,-3,5,21],[72,2,4,-19],[88,0,0,11]],
+ leftArm:[[21,-6,-23,91],[45,-7,-17,35],[73,-12,-8,105]],
+ looseBone:[[15,24,-19,60],[36,32,-54,160],[56,39,-32,246],[76,33,9,330],[88,17,-3,377],[100,0,0,360]],
+
+ bat:[[8,4,3,-16],[28,15,1,190],[48,10,-7,168],[70,14,4,195],[92,5,0,375],[100,0,0,360]],
+ tuckWings:[[18,0,0,-39,.6,1],[37,0,0,19,1.08,1.04],[55,0,0,-29,.62,1],[73,0,0,24,1.15,1],[91,0,0,-20,.6,1]],
+
+ stem:[[11,3,-6,14,1.07,.7],[30,2,-4,-9],[52,5,-5,12,1,.86],[73,0,-5,-12],[88,0,-2,4,1,.92]],
+ cap:[[11,8,13,31,1.06,.83],[29,1,-5,-32],[49,12,1,30,1.05,.96],[69,-2,-3,-25],[83,6,3,17],[94,0,0,-5]],
+
+ golem:[[9,10,0,4,.96,.9],[17,1],[25,8],[34,2],[43,9],[52,3],[61,9],[70,3],[79,8,0,0,1.04,.91]],
+ crackFlash:[fade(6,1),fade(29,1),fade(39,.54),fade(49,1),fade(79,1)],
+ fist:[[15,-14,-13,-34],[37,-8,-6,-17],[58,-13,-14,-42],[80,-9,-5,-18]],
+ leafShake:[[11,0,0,-49],[29,0,0,48],[48,0,0,-38],[69,0,0,35],[83,0,0,-21]],
+
+ wizard:[[13,6,0,8,1.06,.85],[35,6,0,-4],[62,6,0,6,1,.93],[84,5,0,-4]],
+ mageFace:[[9],[19,0,0,0,.94,.53],[77,0,0,0,.94,.53],[90]],
+ hat:[[9,4,-6,9],[19,-3,22,-23],[38,5,23,15],[58,-4,22,-18],[77,-2,21,-14],[90,2,-4,8]],
+ starFlicker:[[13,2,-4,65,1.45],[32,0,4,145,.56],[53,1,-5,213,1.45],[72,0,4,325,.56],[100,0,0,360]],
+
+ dragon:[[10,1,0,-6,1,.9],[26,0,0,32,.95,.92],[45,0,0,27,.95,.94],[62,0,0,32,.95,.92],[76,1,0,23],[89,0,0,-4,1.06,.89]],
+ snort:[[20,0,0,10],[39,0,0,4],[61,0,0,11],[80,0,0,6]],
+ dragonWing:[[23,0,0,-26,1.24,1.18],[45,0,0,-5],[69,0,0,-23,1.2,1.1]],
+ tail:[[24,0,0,-41],[55,0,0,-22],[74,0,0,-39]],
+
+ king:[[13,5,0,0,.98,.8],[30,4,0,0,1,.97],[51,4,0,0,1,.91],[76,4,0,0,1,.96]],
+ capeFlare:[[12,0,0,0,.86,.85],[28,0,-24,7,1.47,1.28],[48,0,-17,-9,1.38,1.1],[66,0,-26,7,1.46,1.3],[82,0,-13,-4,1.3,1.1]],
+ gemGlint:[[9,0,0,0,.1,.1,0],[22,0,0,45,1.16],[40,0,0,90,.69],[58,0,0,135,1.18],[78,0,0,180,.94],[93,0,0,225,.1,.1,0]]
+};
+const defeatPoses={
+ slime:[[15,0,0,0,1.25,.62],[32,0,-6,0,.74,1.35],[52,0,0,0,1.37,.17],[66,0,0,0,1.18,.42],[83,0,0,0,1.36,.14],[100,0,0,0,1.42,.11]],
+
+ goblinBody:[[17,3,-6,12],[38,23,-18,-27,.94],[66,39,-42,-96,.78],[80,37,-46,-78,.78],[95,37,-32,-90,.78]],
+ looseClub:[[21,21,-31,25],[49,44,23,-117],[65,39,6,-91],[82,42,22,-114],[99,40,23,-111]],
+ earFlop:[[34,0,0,-45],[66,0,0,-76],[92,0,0,-104]],
+
+ ghost:[[12,0,11,-11,1.1,.74],[31,16,-4,14,.82,1.06],[54,-3,-16,-15,.73,.86],[76,43,-26,18,.6],[91,68,-49,35,.4],[100,76,-65,65,.21,.21,0]],
+ ghostGasp:[[18,0,2,0,2,1.6],[65,0,0,0,1.6,1.8]],
+
+ boneFeet:[[14,0,-4],[45,-3,2,-8,1.3,.52],[68,3,2,4,1.39,.48],[90,-6,2,0,1.53,.45]],
+ ribs:[[18,-8,-9,-30],[50,-22,13,-68],[66,-19,5,-105],[86,-19,14,-83]],
+ leftArm:[[27,-7,-20,87],[58,-22,16,137],[73,-17,7,173],[94,-15,19,205]],
+ looseBone:[[29,22,-29,132],[58,17,19,231],[73,24,8,266],[93,25,19,310]],
+ skull:[[20,6,-8,23],[42,20,6,-14],[63,25,45,18],[76,27,33,37],[89,30,45,57],[100,32,45,64]],
+
+ bat:[[16,-10,-4,-41],[39,14,6,119,.85],[63,-4,24,300,.66],[80,7,32,389,.51],[89,9,26,365,.54],[99,11,33,363,.47]],
+ tuckWings:[[21,0,0,28,1.17,1],[56,0,0,-43,.7,1],[83,0,0,-73,.62,1]],
+
+ stem:[[15,0,-6,-14],[33,0,-4,9,1,.85],[62,-7,-10,-25,1,.7],[93,-9,-13,-35,.88,.55]],
+ cap:[[16,-6,-4,-17],[34,8,-6,21],[53,19,6,50,.96],[72,25,14,76,.81],[84,22,7,65,.82],[99,26,14,82,.79]],
+
+ crackFlash:[fade(12,1),fade(38,1),fade(55,.2),fade(68,0)],
+ stoneBody:[[10,4],[20,-5],[30,5],[47,0,19,0,1.03,.52],[63,0,14,0,1.1,.71],[89,0,21,0,1.14,.42]],
+ stoneFace:[[20,-3,-4,-9],[36,8,1,12],[59,5,45,7],[73,0,30,-13],[89,-6,48,-8],[100,-7,47,-5]],
+ fist:[[23,-6,-15,-23],[41,-10,-5,-49],[61,-12,21,-96],[76,-10,10,-78],[97,-9,22,-103]],
+ leafShake:[[20,0,0,-41],[50,0,0,32],[86,0,0,-66]],
+
+ mage:[[12,0,0,8,1,.92],[29,0,-6,-13,.94],[54,0,-27,95,.45],[62,1,-38,160,.1,.1,0]],
+ hat:[[16,0,-5,-14],[37,7,-2,12],[56,2,-3,-18],[75,3,57,5],[84,6,44,-7],[97,9,57,2]],
+
+ dragon:[[14,0,1,-13,.92],[34,4,-4,48,.87],[56,19,0,115,.84],[73,28,7,192,.81],[85,26,0,168,.83],[100,30,8,182,.8]],
+ dragonWing:[[30,0,0,19,.72,1],[58,0,0,56,.61,.74],[89,0,0,37,.81,.87]],
+ tail:[[21,0,0,-41],[59,0,0,-72],[81,0,0,-31],[97,0,0,-56]],
+
+ royalBody:[[15,0,0,0,1.09,.87],[35,0,0,0,.8,1.03],[51,0,0,0,1.2,.53],[65,0,0,0,.25,.22,0]],
+ capeFlare:[[21,0,-12,0,1.42,1.2],[40,0,-20,8,1.5,1.1],[61,0,-7,0,.41,.96]],
+ crown:[[12,0,4,-13],[31,4,-7,19],[54,12,19,42],[72,22,79,30],[83,26,60,-10],[94,29,82,-6],[100,31,83,3]],
+ gemGlint:[[6,0,0,0,.1,.1,0],[32,0,0,90,.85],[46,0,0,135,.1,.1,0]]
+};
+
+// Drive body parts directly, even when the browser hasn't exposed new CSS
+// animations after leaving the quiz. Only the visible monster needs tracks.
+function poseTracks(poses){
+ const tracks=[];
+ for(const part of $('encMonster').querySelectorAll('[data-part]')){
+  const keys=poses[part.dataset.part];
+  if(!keys)continue;
+  const rest=part.classList.contains('fxPart')?0:1;
+  const frames=[fade(0,rest),...keys];
+  if(poses===hitPoses&&keys.at(-1)[0]<100)frames.push(fade(100,rest));
+  const points=frames.map(([t,x=0,y=0,angle=0,sx=1,sy=sx,opacity=1])=>[t,x,y,angle,sx,sy,opacity]);
+  let i=1;
+  tracks.push(percent=>{
+   while(i<points.length-1&&percent>points[i][0])i++;
+   const a=points[i-1],b=points[i],u=Math.min(1,(percent-a[0])/(b[0]-a[0]));
+   const t=u*u*(3-2*u),mix=k=>a[k]+(b[k]-a[k])*t;
+   part.style.transform=`translate(${mix(1)}px,${mix(2)}px) rotate(${mix(3)}deg) scale(${mix(4)},${mix(5)})`;
+   part.style.opacity=mix(6);
+  });
+ }
+ return tracks;
+}
+function clearPose(){
+ for(const part of $('encMonster').querySelectorAll('[data-part]')){
+  part.style.transform='';part.style.opacity='';
+ }
+}
+
 // Drive the one-shot effects together. A slow paint or a hidden tab must not
 // consume the entire hit. Leave the looping idle animations on the browser clock.
-function playMotion(complete,minimumMs=0){
+function playMotion(complete,poses,poseMs,delay=0){
+ const tracks=poseTracks(poses);
  const clips=$('scrEncounter').getAnimations({subtree:true})
   .filter(a=>a.playState==='running'&&a.effect.getTiming().iterations!==Infinity)
   .map(a=>({animation:a,end:a.effect.getComputedTiming().endTime}));
- // Allow the whole defeat even if the browser hasn't listed its new CSS animations yet.
- const duration=Math.max(minimumMs,...clips.map(c=>c.end));
+ const duration=Math.max(delay+poseMs,...clips.map(c=>c.end));
  for(const {animation} of clips){animation.pause();animation.currentTime=0}
  let previous,elapsed=0;
  function frame(now){
+  if(document.hidden||$('breakModal').classList.contains('on')){
+   previous=undefined;motionFrame=requestAnimationFrame(frame);return;
+  }
   if(previous!==undefined)elapsed+=Math.min(64,now-previous);
   previous=now;
+  if(elapsed>=delay){
+   const percent=Math.min(100,100*(elapsed-delay)/poseMs);
+   for(const render of tracks)render(percent);
+  }
   for(const {animation,end} of clips){
    if(animation.playState==='finished')continue;
    if(elapsed>=end)animation.finish();
@@ -1511,43 +1577,44 @@ function strike(text,n,complete){
   const fx=effects();
   for(const side of [-1,1])for(let i=0;i<4;i++){
    const dx=side*(15+i*6);
-   fx(e(i%2?cream:gold,0,0,2+i*.52),60+side*39,47,[
+   fx(e(i%2?cream:gold,0,0,3+i*.82),60+side*39,47,[
     {opacity:0,transform:'scale(0)'},{opacity:1,offset:.18},
     {transform:`translate(${dx}px,${-36+i*10}px)`,opacity:1,offset:.61},
     {transform:`translate(${dx+side*6}px,${-41+i*10}px) scale(.35)`,opacity:0}
-   ],590,impactMs+(side<0?80:190)+i*33);
+   ],770,impactMs+(side<0?50:175)+i*38);
   }
  }else if($('encMonster').querySelector('.dragon')){
   // Let the smoke float clear of the raised snout as the dragon lands.
   const fx=effects();
   for(let i=0;i<3;i++){
-   fx(at(0,0,puff,.17-i*.035),40,41+i*2,[
+   fx(at(0,0,puff,.23-i*.035),51,31+i*2,[
     {opacity:0,transform:'scale(.15)'},{opacity:1,offset:.16},
-    {transform:`translate(-28px,${-8+i*3}px) scale(1)`,opacity:1,offset:.56},
-    {transform:`translate(-49px,${-21+i*5}px) scale(1.3)`,opacity:0}
-   ],515,impactMs+140+i*72);
+    {transform:`translate(-30px,${-9+i*3}px) scale(1)`,opacity:1,offset:.56},
+    {transform:`translate(-59px,${-21+i*5}px) scale(1.3)`,opacity:0}
+   ],670,impactMs+185+i*104);
   }
  }
- playMotion(complete,1400);
+ playMotion(complete,hitPoses,hitMs,impactMs);
 }
 function vanish(complete){
  const el=$('encMonster'),fx=effects();
- el.classList.remove('hit');el.classList.add('defeat');
- const spark=star(0,0,6.8,gold);
- for(let j=0;j<8;j++){
-  const angle=(j+.5)*pi/4,x=56*Math.cos(angle),y=42*Math.sin(angle);
-  const pose=(radius,drop,scale,turn)=>`translate(${x*radius}px,${y*radius+drop}px) rotate(${turn}deg) scale(${scale})`;
-  fx(spark,60,60,[
-   {transform:pose(.42,0,0,0),opacity:0},
-   {transform:pose(.85,-4,1,52),opacity:1,offset:.16},
-   {transform:pose(1,-9,.85,148),offset:.48},
-   {transform:pose(1.1,4,1,248),opacity:1,offset:.8},
-   {transform:pose(1.15,15,0,320),opacity:0}
-  ],defeatMs);
+ clearPose();el.classList.remove('hit');el.classList.add('defeat');
+ if(el.querySelector('.slime'))scatter(fx,p('#39BC86','M0-6Q-8 4 0 5Q8 4 0-6'),5,60,97,800,690,63);
+ if(el.querySelector('.mushroom'))scatter(fx,e(cream,0,0,3),6,60,42,1100,270,63);
+ if(el.querySelector('.golem'))scatter(fx,rect('#AA5D43',-4,-4,8,8,1),7,60,84,800,680,82);
+ if(el.querySelector('.wizard'))scatter(fx,star(0,0,6),5,55,55,770,800,65);
+ if(el.querySelector('.king')){
+  const cloud=c=>e(c,-12,0,10)+e(c,0,-4,13)+e(c,13,1,9)+e(c,2,6,11);
+  for(const side of [-1,1])for(let i=0;i<3;i++){
+   const dx=side*[55,36,67][i],dy=[-9,-34,-45][i];
+   fx(cloud(['#7854B7','#B393E6','#67419F'][i]),60+side*9,88,[
+    {opacity:0,transform:'scale(.25)'},{opacity:1,offset:.18},
+    {transform:`translate(${dx*.65}px,${dy*.7}px) rotate(${-side*28}deg) scale(${1.3-i*.17})`,opacity:1,offset:.46},
+    {transform:`translate(${dx}px,${dy-17}px) rotate(${side*36}deg) scale(.3)`,opacity:0}
+   ],780,655+i*80+(side>0?45:0));
+  }
  }
- if(el.querySelector('.slime'))scatter(fx,p('#39BC86','M0-6Q-8 4 0 5Q8 4 0-6'),5,60,97,800,610,54);
- if(el.querySelector('.mushroom'))scatter(fx,e(cream,0,0,3),6,60,42,940,230,55);
- playMotion(complete,defeatMs);
+ playMotion(complete,defeatPoses,defeatMs);
 }
 
 function showEncounter(){
