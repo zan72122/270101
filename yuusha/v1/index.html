@@ -288,7 +288,7 @@ function startBattle(){if(battleOn)return;battleOn=true;battleMode=true;clearTim
  questions=shuffle(kinds).slice(0,5).map(k=>{if(k==='en')return genVocab('en',level);if(k==='ja')return genVocab('ja',level);return genAdd(level,k.split(':')[1])});
  qi=0;$('monsterName').textContent=MONSTERS[monIdx][0];$('monsterSvg').innerHTML=monsterSvg(monIdx);updHp();
  toast(`${MONSTERS[monIdx][0]} が あらわれた！`);speak(`${MONSTERS[monIdx][0]}が あらわれた！`);
- setTimeout(showQuestion,900);}
+ setTimeout(showQuestion,350);}
 function updHp(){$('monHp').style.width=Math.max(0,monHP/6*100)+'%';$('hearts').textContent='❤️'.repeat(Math.max(0,princeHP))+'🖤'.repeat(Math.max(0,3-princeHP));$('lvBadge').textContent='Lv '+level}
 function fx(emoji,x,y){const d=document.createElement('div');d.className='fx';d.textContent=emoji;d.style.left=x+'px';d.style.top=y+'px';d.style.setProperty('--dx',(Math.random()*160-80)+'px');d.style.setProperty('--dy',(-120-Math.random()*80)+'px');$('fxLayer').appendChild(d);setTimeout(()=>d.remove(),950)}
 function showQuestion(){answered=false;clicks=0;const cur=questions[qi];updHp();
