@@ -40,7 +40,7 @@ h2.sec{margin:34px 0 4px;font-size:24px} p.sec{margin:0 0 6px;font-size:14px;lin
 </style></head><body>
 <header>
 <h1>👑 姉妹作モックアップ判定ページ v3（採用仕様版）</h1>
-<div class="sub">2027-01-01 採用仕様版 ― たし算は形式A〜D、絵はフラット色面、単語問題の問題文は (1)(2)(3) のランダム</div>
+<div class="sub">2027-01-01 採用仕様版 ― たし算は形式A〜D＋G、絵はフラット色面、単語問題の問題文は (1)(2)(3) のランダム</div>
 <div class="scene"><span class="lbl">トップ踏襲イメージ：王子様が場所を進む → 自動で問題開始</span><img class="walker" src="prince.svg" alt="王子様"></div>
 </header>
 <main>
@@ -49,13 +49,13 @@ h2.sec{margin:34px 0 4px;font-size:24px} p.sec{margin:0 0 6px;font-size:14px;lin
 <figure><img src="prince.svg" alt="王子様案"><figcaption>王子様案：同じ様式（輪郭線なし平たい色面・大きな頭・点の目・冠）で、短い髪＋青い服＋赤いマント＋ズボン</figcaption></figure>
 </div>
 <div class="note"><b>採用仕様（2027-01-01 本人判定）</b><br>
-・たし算：<b>形式A〜Dを採用</b>。E（絵の数で答える）・F（テンフレーム）は不採用のため外しました。形式G（文章題＋10の合成）は今回の判定で触れられていなかったため、未判定として外してあります（下で確認できます）。<br>
+・たし算：<b>形式A〜D＋形式G（文章題＋10の合成）を採用</b>。E（絵の数で答える）・F（テンフレーム）は不採用のため外しました。<br>
 ・描写スタイル：英単語・ひらがな単語とも <b>Style 1｜フラット色面</b> を採用。他の様式は外しました。<br>
 ・単語問題の問題文：<b>(1) 単語のみ／(2) 意味を問う文（うしはどれ？・Which one is a bird?）／(3) 短い文（うしは？）</b> の3形式から<b>ランダム</b>に出します。文字を分解して大きく出す案（う・し）は不採用のため外しました。<br>
 ・英語の (3) は例示が日本語のみだったため、「A cow?」という短い形で仮置きしています。違えば直します。<br>
 ・共通：選択肢12個、クリック3回まで。</div>
 
-<h2 class="sec">1. たし算 ― 採用形式A〜D＋本番想定ミックス</h2>
+<h2 class="sec">1. たし算 ― 採用形式A〜D＋G＋本番想定ミックス</h2>
 <div class="grid" id="grid-add"></div>
 
 <h2 class="sec">2. 英単語 ― フラット色面／問題文は (1)(2)(3) ランダム</h2>
@@ -141,17 +141,26 @@ const ALL2=['strawberry','cat','banana','fish','apple','dog','star','grape','cow
 {tag:'形式D｜採用',title:'? + ? = 5 になる式はどれ？',kind:'expr',qs:[
  {q:'? + ? = 5 になる しきは？',choices:['1 + 1','2 + 2','3 + 2','4 + 2','1 + 3','5 + 2','3 + 3','2 + 1','6 + 1','4 + 4','5 + 3','2 + 4'],ans:'3 + 2'},
  {q:'? + ? = 7 になる しきは？',choices:['3 + 3','4 + 3','5 + 3','2 + 2','6 + 2','4 + 4','1 + 5','3 + 5','2 + 6','7 + 1','4 + 2','5 + 4'],ans:'4 + 3'}],why:'答えが目標になる式は1つだけ。式全体を読まないと選べない。'},
+{tag:'形式G｜採用',title:'文章題＋10の合成',kind:'num',qs:[
+ {q:'りんご 3こ と みかん 4こ。あわせて いくつ？',choices:[6,5,7,8,4,3,9,2,10,1,11,12],ans:7},
+ {q:'10 は 6 と □',choices:[5,3,4,2,6,1,7,8,9,10,11,12],ans:4},
+ {q:'10 は □ と 7',choices:[2,4,3,5,1,6,7,8,9,10,11,12],ans:3},
+ {q:'あめ 5こ。2こ たべた。のこりは？',choices:[4,2,3,5,1,6,7,8,9,10,11,12],ans:3}],why:'場面から式を作る文章題と、繰り上がりの土台になる10の合成。'},
 ].forEach(d=>makeCard('grid-add',d));
 
 // ---------- random generators (production-style mix) ----------
 function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function numChoices(ans){const s=new Set([ans]);while(s.size<12){const v=ans+Math.floor(Math.random()*9)-4;if(v>=1&&v<=16)s.add(v);}return shuffle([...s]);}
 function genAdd(){
- const form='ABCD'[Math.floor(Math.random()*4)];
+ const form='ABCDG'[Math.floor(Math.random()*5)];
  const a=1+Math.floor(Math.random()*8), b=1+Math.floor(Math.random()*8), sum=a+b;
  if(form==='A')return{form:'A',q:`${a} + ${b} = □`,kind:'num',choices:numChoices(sum),ans:sum};
  if(form==='B')return{form:'B',q:`□ + ${b} = ${sum}`,kind:'num',choices:numChoices(a),ans:a};
  if(form==='C')return{form:'C',q:`${a} + □ = ${sum}`,kind:'num',choices:numChoices(b),ans:b};
+ if(form==='G'){const t=Math.floor(Math.random()*3);
+  if(t===0){const pairs=[['りんご','みかん'],['あめ','チョコ'],['えんぴつ','ノート']];const pr=pairs[Math.floor(Math.random()*3)];return{form:'G',q:`${pr[0]} ${a}こ と ${pr[1]} ${b}こ。あわせて いくつ？`,kind:'num',choices:numChoices(sum),ans:sum};}
+  if(t===1){const x=2+Math.floor(Math.random()*7);return{form:'G',q:`10 は ${x} と □`,kind:'num',choices:numChoices(10-x),ans:10-x};}
+  const total=5+Math.floor(Math.random()*5),eat=1+Math.floor(Math.random()*3);return{form:'G',q:`あめ ${total}こ。${eat}こ たべた。のこりは？`,kind:'num',choices:numChoices(total-eat),ans:total-eat};}
  const exprs=new Set([`${a} + ${b}`]);while(exprs.size<12){const x=1+Math.floor(Math.random()*8),y=1+Math.floor(Math.random()*8);if(x+y!==sum)exprs.add(`${x} + ${y}`);}
  return{form:'D',q:`? + ? = ${sum} になる しきは？`,kind:'expr',choices:shuffle([...exprs]),ans:`${a} + ${b}`};
 }
@@ -192,7 +201,7 @@ function makeRandomCard(gridId,def){
  }
  card.querySelector('.btn').onclick=render;render();
 }
-makeRandomCard('grid-add',{tag:'本番想定ミックス｜採用',title:'たし算ミックス（形式A〜Dがランダム）',gen:genAdd,formName:f=>`形式${f}`,why:'本番の流れを想定し、形式A〜Dと問題が毎回ランダムに出る形にした確認用カード。'});
+makeRandomCard('grid-add',{tag:'本番想定ミックス｜採用',title:'たし算ミックス（形式A〜D＋Gがランダム）',gen:genAdd,formName:f=>`形式${f}`,why:'本番の流れを想定し、形式A〜D＋Gと問題が毎回ランダムに出る形にした確認用カード。'});
 makeRandomCard('grid-en',{tag:'採用仕様｜フラット色面',title:'English words（問題文ランダム）',en:true,gen:()=>genVocab('en'),formName:f=>`( ${f} )`,why:'問題文は (1) 単語のみ／(2) Which one is a 〜?／(3) A 〜? のランダム。絵はフラット色面で統一。英語の (3) は仮置きです。'});
 makeRandomCard('grid-ja',{tag:'採用仕様｜フラット色面',title:'ひらがな単語（問題文ランダム）',gen:()=>genVocab('ja'),formName:f=>`( ${f} )`,why:'問題文は (1) 単語のみ／(2) 〜は どれ？／(3) 〜は？ のランダム。絵はフラット色面で統一。文字の分解表示は入れていません。'});
 </script></body></html>
