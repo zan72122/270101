@@ -2160,8 +2160,6 @@ function playVoice(...keys){
  stopVoice();
  queueVoice(...keys);
 }
-// Keep two media elements for mobile playback. Only the incoming loop (or a
-// single jingle) and the fading tail ever play together.
 const MUSIC={
  meadow:'bgm_meadow_1.mp3',forest:'bgm_forest_1.mp3',cave:'bgm_cave_1.mp3',
  volcano:'bgm_volcano_1.mp3',castle:'bgm_castle_1.mp3',battle:'bgm_battle_1.mp3',
@@ -2174,95 +2172,79 @@ function sceneMusic(){
 }
 const battleMusic=index=>MONSTERS[index].species==='king'?'boss':'battle';
 const music=(()=>{
- const fadeMs=650;
- let decks,context,frame,active,loop='meadow',cues=[],revision=0;
- function createDeck(){
-  const audio=new Audio();
-  // Safari on iOS needs a gain node for volume control. Local file URLs
-  // use the native player directly to avoid cross-origin media silence.
-  let gain;
-  if(context){
-   gain=context.createGain();
-   gain.gain.value=0;
-   context.createMediaElementSource(audio).connect(gain).connect(context.destination);
-  }
-  return {audio,key:null,volume:0,set(value){
-   this.volume=value;
-   if(gain)gain.gain.value=value;
-   else audio.volume=value;
-  }};
- }
+ const fadeMs=650,loopVolume=.24,cueVolume=.44;
+ let player,spare,canSetVolume,frame,loop='meadow',cues=[];
  function unlock(){
   if(!sound||typeof Audio==='undefined')return;
-  if(!decks){
-   const AudioCtx=window.AudioContext||window.webkitAudioContext;
-   if(AudioCtx&&location.protocol!=='file:'){
-    try{context=new AudioCtx()}catch{}
-   }
-   decks=[createDeck(),createDeck()];
-   // Prime the spare player in the same user gesture as the first.
-   const spare=decks[1];
-   spare.set(0);
-   spare.audio.src='assets/bgm/'+MUSIC[loop];
-   spare.audio.play()?.catch(()=>{});
-   spare.audio.pause();
+  if(!player){
+   player=new Audio();
+   // iOS can reserve volume control for the device. In that case keep
+   // changing src on the one player started by the tap, without overlap.
+   try{player.volume=loopVolume}catch{}
+   canSetVolume=player.volume<1;
+   if(canSetVolume)spare=new Audio();
   }
-  if(context&&context.state!=='running')context.resume().catch(()=>{});
-  if(!active||active.audio.paused)sync();
+  if(player.paused||player.error)sync();
  }
  function sync(restart=false){
-  if(!decks)return;
-  const id=++revision;
+  if(!player)return;
+  const key=cues[0]||loop,path='assets/bgm/'+MUSIC[key];
+  const same=player.getAttribute('src')===path&&!player.error;
+  if(sound&&!document.hidden&&same&&!restart&&!player.paused)return;
   cancelAnimationFrame(frame);
+  player.onended=player.ontimeupdate=player.onerror=null;
   if(!sound||document.hidden){
-   for(const d of decks){d.audio.pause();d.set(0)}
+   player.pause();spare?.pause();
    return;
   }
-  const key=cues[0]||loop;
-  // Reuse the same player for repeated level changes so two copies of
-  // the same jingle can't overlap or resume out of order after a pause.
-  const next=decks.find(d=>d.key===key)||
-   (decks[0].volume<=decks[1].volume?decks[0]:decks[1]);
-  const other=decks.find(d=>d!==next);
-  const a=next.audio;
-  active=next;
-  if(next.key!==key){
-   a.pause();next.set(0);next.key=key;
-   a.src='assets/bgm/'+MUSIC[key];
-  }else if(restart)a.currentTime=0;
-  a.loop=!cues.length;
+  if(!same&&spare&&!player.paused)[player,spare]=[spare,player];
+  const audio=player,tail=spare;
+  if(audio.getAttribute('src')!==path||audio.error)audio.src=path;
+  else if(restart)audio.currentTime=0;
+  audio.loop=!cues.length;
+  const target=audio.loop?loopVolume:cueVolume;
+  const fading=tail&&!tail.paused;
+  // The first play is audible immediately. Even during a crossfade,
+  // playback never depends on an animation frame to leave zero volume.
+  if(canSetVolume)audio.volume=fading?target*.2:target;
   function advance(){
-   if(id!==revision||a.loop)return;
+   if(audio.loop||audio.onended!==advance)return;
    cues.shift();sync(cues.length>0);
   }
-  a.onended=advance;
-  a.ontimeupdate=()=>{
-   if(!a.loop&&a.duration-a.currentTime<=fadeMs/1000)advance();
+  audio.onended=advance;
+  if(tail&&!audio.loop)audio.ontimeupdate=()=>{
+   if(audio.duration-audio.currentTime<=fadeMs/1000)advance();
   };
   function failed(error){
-   if(id!==revision)return;
-   if(error?.name==='NotAllowedError')return; // Retry on the next tap.
-   next.key=null;
-   if(!a.loop)advance();
+   // A superseded play() can reject after a later selection or mute.
+   if(audio.onended!==advance)return;
+   if(error.name==='NotAllowedError'){
+    // Some browsers grant autoplay per element. Reuse the unlocked one.
+    if(fading){
+     audio.onended=audio.ontimeupdate=audio.onerror=null;
+     tail.pause();
+     player=tail;spare=null;sync(restart);
+    }
+    return;
+   }
+   if(!audio.loop)advance();
    else if(key!=='meadow'){loop='meadow';sync()}
-   else other.audio.pause();
+   else tail?.pause();
   }
-  a.onerror=failed;
+  audio.onerror=failed;
   function crossfade(){
-   if(id!==revision)return;
-   const start=performance.now(),from=next.volume,tail=other.volume,target=a.loop?.24:.44;
+   if(!fading||audio.onended!==advance)return;
+   const start=performance.now(),from=audio.volume,out=tail.volume;
    function tick(now){
-    if(id!==revision)return;
     const t=Math.min(1,Math.max(0,(now-start)/fadeMs));
-    next.set(from+(target-from)*t);
-    other.set(tail*(1-t));
+    audio.volume=from+(target-from)*t;
+    tail.volume=out*(1-t);
     if(t<1)frame=requestAnimationFrame(tick);
-    else other.audio.pause();
+    else tail.pause();
    }
    frame=requestAnimationFrame(tick);
   }
-  if(a.paused)a.play().then(crossfade,failed);
-  else crossfade();
+  audio.play().then(crossfade,failed);
  }
  // Leaving a result can cut the victory short. If that win also changed
  // the level, start its pending cue now, then fade into the new scene.
@@ -2272,7 +2254,9 @@ const music=(()=>{
   cues=sound?jingles:[];
   sync(!!cues.length);
  }
- document.addEventListener('click',event=>{if(event.isTrusted)unlock()});
+ // A forwarded click can have user activation even when isTrusted is
+ // false. Let play() enforce the browser policy and retry on later taps.
+ document.addEventListener('click',unlock);
  document.addEventListener('visibilitychange',()=>sync());
  return {select,sync};
 })();
